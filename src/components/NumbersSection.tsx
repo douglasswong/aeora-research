@@ -117,7 +117,7 @@ export function NumbersSection() {
                       ))
                     : item.label}
                 </p>
-                {"context" in item ? (
+                {"context" in item && typeof item.context === "string" ? (
                   <span className="numbers__context">{item.context}</span>
                 ) : null}
                 <strong>

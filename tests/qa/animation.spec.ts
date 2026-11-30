@@ -98,7 +98,7 @@ test("homepage metric qualifiers and AUM precision remain accurate", async ({
   ).resolves.toBe(true);
 
   await expect(annualTargetMetric.locator(".numbers__note")).toHaveText(
-    "*+18.77% YTD Actual"
+    "* Estimated company portfolio ROI: +18.77% YTD"
   );
   await expect(aumMetric.locator(".numbers__value-main")).toHaveText("2.38");
   await expect(aumMetric.locator(".numbers__value-suffix")).toHaveText(

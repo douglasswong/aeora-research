@@ -652,8 +652,7 @@ export const NUMBERS = [
     from: 15,
     to: 30,
     suffix: "%",
-    note: "*+18.77% YTD Actual",
-    noteNoWrap: true
+    note: "* Estimated company portfolio ROI: +18.77% YTD"
   },
   {
     label: "Avg Monthly Volume",
@@ -680,7 +679,6 @@ export const NUMBERS = [
     value: 2.38,
     decimalPlaces: 2,
     suffix: "mil MYR+",
-    context: "Approx. USD 518K",
     note: "still growing"
   }
 ] as const;

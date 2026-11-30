@@ -8,6 +8,7 @@ const TICKER_SYMBOLS =
 
 export function TradingViewTickerTape() {
   const [shouldRenderTicker, setShouldRenderTicker] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 721px)");
@@ -24,8 +25,11 @@ export function TradingViewTickerTape() {
   }
 
   return (
-    <section className="market-ticker" aria-label="Market quotes">
-      <div className="market-ticker__widget">
+    <section className={`market-ticker${collapsed ? " market-ticker--collapsed" : ""}`} aria-label="Market quotes">
+      <button className="market-ticker__toggle" type="button" aria-expanded={!collapsed} aria-controls="market-quotes-widget" onClick={() => setCollapsed(!collapsed)}>
+        {collapsed ? "Show market quotes" : "Hide market quotes"}
+      </button>
+      <div className="market-ticker__widget" id="market-quotes-widget" hidden={collapsed}>
         <Script
           src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js"
           strategy="afterInteractive"

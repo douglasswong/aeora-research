@@ -146,7 +146,7 @@ export default function PinnaclePage() {
                       </div>
                       <div>
                         <dt>Onboarding rate</dt>
-                        <dd>100%</dd>
+                        <dd>100%<span>Latest class students who proceeded with onboarding</span></dd>
                       </div>
                     </dl>
                   </div>

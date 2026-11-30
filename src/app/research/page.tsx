@@ -12,6 +12,7 @@ import { AiMarketResetCover } from "@/components/AiMarketResetCover";
 import { MarketsRallyCover } from "@/components/MarketsRallyCover";
 import { NfpGoldLiquidityShockCover } from "@/components/NfpGoldLiquidityShockCover";
 import { ResearchCover } from "@/components/ResearchCover";
+import { ResearchArchive } from "@/components/ResearchArchive";
 import { SawitEcoThermCover } from "@/components/SawitEcoThermCover";
 import { TankerFreightCover } from "@/components/TankerFreightCover";
 import { WarshFedQ42026Cover } from "@/components/WarshFedQ42026Cover";
@@ -126,33 +127,7 @@ export default function ResearchPage() {
                 <p className="section-kicker">Earlier research</p>
                 <h2 id="earlier-research-title">Published notes</h2>
               </div>
-              <ol>
-                {earlierArticles.map((article) => (
-                  <li key={article.slug}>
-                    <Link href={`/research/${article.slug}`}>
-                      <span className="research-archive__number">
-                        Note {article.noteNumber}
-                      </span>
-                      <span className="research-archive__detail">
-                        <span className="research-archive__meta">
-                          {article.category} /{" "}
-                          <time dateTime={article.publishedAt}>
-                            {article.displayDate}
-                          </time>
-                        </span>
-                        <strong>{article.title}</strong>
-                      </span>
-                      <span className="research-archive__action">
-                        <span className="research-archive__reading-time">
-                          {article.readingTime}
-                        </span>
-                        <ResearchViewCount slug={article.slug} />
-                        <span className="research-archive__read-note">Read note</span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
+              <ResearchArchive articles={earlierArticles} />
             </section>
           ) : null}
 

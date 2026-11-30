@@ -270,8 +270,7 @@ function AnalyticsConsentBanner({ onChoose }: AnalyticsConsentBannerProps) {
         <p className="analytics-consent__kicker">Privacy choice</p>
         <h2 id="analytics-consent-title">Optional website analytics</h2>
         <p id="analytics-consent-copy">
-          We use optional analytics to understand navigation and improve the
-          Aeora Research website. No analytics script loads unless you allow it.
+          Optional analytics help us improve the site. They load only with your consent.
         </p>
         <Link href="/privacy#analytics">Privacy &amp; cookies</Link>
       </div>

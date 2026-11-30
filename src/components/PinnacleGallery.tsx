@@ -11,6 +11,7 @@ type GalleryPhoto = {
 
 export function PinnacleGallery() {
   const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
+  const [expandedEvents, setExpandedEvents] = useState<string[]>([]);
 
   useEffect(() => {
     if (!activePhoto) {
@@ -67,7 +68,7 @@ export function PinnacleGallery() {
                 {event.link.label}
               </a>
             ) : null}
-            <div className="pinnacle-gallery__collage">
+            <div id={`gallery-${event.id}`} className={`pinnacle-gallery__collage${expandedEvents.includes(event.id) ? " pinnacle-gallery__collage--expanded" : ""}`}>
               {event.photos.map((photo, photoIndex) => (
                 <button
                   className={`pinnacle-gallery__tile pinnacle-gallery__tile--${photo.orientation}`}
@@ -87,6 +88,11 @@ export function PinnacleGallery() {
                 </button>
               ))}
             </div>
+            {event.photos.length > 3 ? (
+              <button className="pinnacle-gallery__expand" type="button" aria-controls={`gallery-${event.id}`} aria-expanded={expandedEvents.includes(event.id)} onClick={() => setExpandedEvents((current) => current.includes(event.id) ? current.filter((id) => id !== event.id) : [...current, event.id])}>
+                {expandedEvents.includes(event.id) ? "Show fewer photos" : `View all ${event.photos.length} photos`}
+              </button>
+            ) : null}
           </section>
         ))}
       </div>
