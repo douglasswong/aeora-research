@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { ArticleViewCounter } from "@/components/ArticleViewCounter";
 import { ResearchCover } from "@/components/ResearchCover";
+import { ResearchContents } from "@/components/ResearchContents";
 import { SiteFooter } from "@/components/SiteFooter";
 import type { ResearchArticle } from "@/lib/research";
 import { SITE_URL } from "@/lib/site";
@@ -116,6 +117,7 @@ export function ResearchArticleLayout({
 
             <div className="section__inner research-article__layout">
               <aside className="research-article__summary">
+                <ResearchContents />
                 <p className="section-kicker">In brief</p>
                 <ol>
                   {keyPoints.map((point, index) => (

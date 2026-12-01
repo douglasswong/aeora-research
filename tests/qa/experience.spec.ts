@@ -61,3 +61,36 @@ test("mobile galleries expand and collapse without losing photos", async ({ page
   await event.getByRole("button", { name: "Show fewer photos" }).click();
   await expect(photos.nth(3)).toBeHidden();
 });
+
+for (const slug of ["gold-silver-brent-palm-oil-outlook-2027", "silver-below-50-gold-silver-ratio-outlook"]) {
+  test(`article contents link to sections: ${slug}`, async ({ page }) => {
+    await openPage(page, `/research/${slug}`);
+    const contents = page.getByRole("navigation", { name: "Article contents" });
+    await contents.locator("summary").click();
+    const links = contents.locator("a");
+    expect(await links.count()).toBeGreaterThan(2);
+    const href = await links.first().getAttribute("href");
+    expect(href).toBeTruthy();
+    await links.first().click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expect(page.locator(href!)).toBeVisible();
+  });
+}
+
+test("gallery viewer navigates photos and restores focus", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPage(page, "/pinnacle");
+  const opener = page.locator(".pinnacle-gallery__tile").first();
+  await opener.click();
+  const dialog = page.getByRole("dialog", { name: /.+/ }).filter({ has: page.locator(".pinnacle-lightbox__image") });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+  await expect(dialog.locator(".pinnacle-lightbox__navigation span")).toContainText("1 /");
+  await dialog.getByRole("button", { name: "Next photo" }).click();
+  await expect(dialog.locator(".pinnacle-lightbox__navigation span")).toContainText("2 /");
+  await page.keyboard.press("ArrowLeft");
+  await expect(dialog.locator(".pinnacle-lightbox__navigation span")).toContainText("1 /");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+});
