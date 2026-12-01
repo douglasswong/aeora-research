@@ -16,6 +16,7 @@ import { GulfOilRiskPremiumCover } from "@/components/GulfOilRiskPremiumCover";
 import { CrudeOilCrossroadsCover } from "@/components/CrudeOilCrossroadsCover";
 import { GoldSilverRelativeValueCover } from "@/components/GoldSilverRelativeValueCover";
 import { AiMarketResetCover } from "@/components/AiMarketResetCover";
+import { MultiAssetOutlook, multiAssetPoints, multiAssetSources, MultiAssetCover } from "@/content/research/MultiAssetOutlook";
 import { NfpGoldLiquidityShockCover } from "@/components/NfpGoldLiquidityShockCover";
 import { TankerFreightCover } from "@/components/TankerFreightCover";
 import {
@@ -165,6 +166,7 @@ export default async function ResearchArticlePage({
     article.slug === "silver-below-50-gold-silver-ratio-outlook";
   const isAiMarketResetArticle =
     article.slug === "ai-bubble-or-market-reset-us-equity-selloff";
+  const isMultiAssetOutlook = article.slug === "gold-silver-brent-palm-oil-outlook-2027";
   const isGulfOilRiskPremiumArticle =
     article.slug === "why-oil-still-prices-risk-after-gulf-exports-recover";
   const isSawitEcoThermArticle =
@@ -177,6 +179,8 @@ export default async function ResearchArticlePage({
     article.slug === "why-gold-dropped-after-nfp-xauusd-liquidity-shock";
   const keyPoints = authorityResource
     ? authorityResource.keyPoints
+    : isMultiAssetOutlook
+    ? multiAssetPoints
     : isAiMarketResetArticle
     ? aiMarketResetKeyPoints
     : isGoldSilverRelativeValueArticle
@@ -200,6 +204,8 @@ export default async function ResearchArticlePage({
       : cmeSingleStockFuturesKeyPoints;
   const sources = authorityResource
     ? authorityResource.sources
+    : isMultiAssetOutlook
+    ? multiAssetSources
     : isAiMarketResetArticle
     ? aiMarketResetSources
     : isGoldSilverRelativeValueArticle
@@ -223,6 +229,8 @@ export default async function ResearchArticlePage({
       : cmeSingleStockFuturesSources;
   const content = authorityResource ? (
     <MalaysiaTradingAuthorityArticle resource={authorityResource} />
+  ) : isMultiAssetOutlook ? (
+    <MultiAssetOutlook />
   ) : isAiMarketResetArticle ? (
     <AiMarketResetArticle />
   ) : isGoldSilverRelativeValueArticle ? (
@@ -252,6 +260,8 @@ export default async function ResearchArticlePage({
       category={article.category}
       title={article.shortTitle}
     />
+  ) : isMultiAssetOutlook ? (
+    <MultiAssetCover />
   ) : isAiMarketResetArticle ? (
     <AiMarketResetCover />
   ) : isGoldSilverRelativeValueArticle ? (

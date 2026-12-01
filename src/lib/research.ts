@@ -35,6 +35,28 @@ export type ResearchArticle = {
 
 export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
   {
+    slug: "gold-silver-brent-palm-oil-outlook-2027",
+    viewId: "research-012",
+    title: "Gold, Silver, Brent and Palm Oil: The 2027 Outlook",
+    subtitle: "December 2026 to Q1 2027 | Four Markets, Four Setups",
+    shortTitle: "Four Markets, Four Setups",
+    description: "Aeora Research maps the evidence and conditional scenarios for gold, silver, Brent crude and Malaysian palm oil into 2027.",
+    excerpt: "A four-market view of precious metals, Brent and FCPO: price zones, inventory signals and what could change the outlook.",
+    category: "Cross-Asset Outlook",
+    author: "Aeora Research Team",
+    publishedAt: "2026-12-01",
+    displayDate: "1 December 2026",
+    readingTime: "9 min read",
+    noteNumber: "12",
+    seoTitle: "Gold, Silver, Brent and Palm Oil Outlook 2027 | Aeora",
+    openGraphDescription: "Four commodity markets, four distinct setups: conditional scenarios for gold, silver, Brent and FCPO.",
+    socialImage: "/research/four-commodity-outlook-december-2026.png",
+    socialImageWidth: 1672,
+    socialImageHeight: 941,
+    tags: ["gold outlook 2027", "silver outlook 2027", "Brent outlook", "FCPO Malaysia", "commodity market outlook"],
+    draft: false
+  },
+  {
     slug: "ai-bubble-or-market-reset-us-equity-selloff",
     viewId: "research-011",
     title: "AI Bubble or Market Reset? What the US Equity Selloff Really Means",
