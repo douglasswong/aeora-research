@@ -35,6 +35,28 @@ export type ResearchArticle = {
 
 export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
   {
+    slug: "high-grade-copper-march-2027-outlook",
+    viewId: "research-013",
+    title: "Copper Outlook: March 2027, Tariffs and China's Supply Squeeze",
+    subtitle: "COMEX HGH27 | Regional Premiums and the Forward Curve",
+    shortTitle: "Copper, Tariffs and China",
+    description: "Aeora Research examines COMEX March 2027 copper futures, US tariff uncertainty, Shanghai premiums and the price levels traders are watching.",
+    excerpt: "The March copper contract sits between a Shanghai supply squeeze, large US exchange stocks and an uncertain refined-copper tariff.",
+    category: "Commodities & Macro",
+    author: "Aeora Research Team",
+    publishedAt: "2026-12-07",
+    displayDate: "7 December 2026",
+    readingTime: "7 min read",
+    noteNumber: "13",
+    seoTitle: "Copper Outlook: HGH27, US Tariffs and China",
+    openGraphDescription: "An independent, source-dated look at COMEX March 2027 copper, regional stocks, Shanghai premiums and conditional price scenarios.",
+    socialImage: "/research/copper-hgh27-warehouse-december-2026.png",
+    socialImageWidth: 1672,
+    socialImageHeight: 941,
+    tags: ["copper outlook 2027", "COMEX copper futures", "HGH27", "copper tariff", "Shanghai copper", "copper contango"],
+    draft: false
+  },
+  {
     slug: "gold-silver-brent-palm-oil-outlook-2027",
     viewId: "research-012",
     title: "Gold, Silver, Brent and Palm Oil: The 2027 Outlook",

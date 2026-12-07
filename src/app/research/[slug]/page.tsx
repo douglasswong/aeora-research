@@ -17,6 +17,7 @@ import { CrudeOilCrossroadsCover } from "@/components/CrudeOilCrossroadsCover";
 import { GoldSilverRelativeValueCover } from "@/components/GoldSilverRelativeValueCover";
 import { AiMarketResetCover } from "@/components/AiMarketResetCover";
 import { MultiAssetOutlook, multiAssetPoints, multiAssetSources, MultiAssetCover } from "@/content/research/MultiAssetOutlook";
+import { CopperOutlook, copperPoints, copperSources, CopperCover } from "@/content/research/CopperOutlook";
 import { NfpGoldLiquidityShockCover } from "@/components/NfpGoldLiquidityShockCover";
 import { TankerFreightCover } from "@/components/TankerFreightCover";
 import {
@@ -167,6 +168,7 @@ export default async function ResearchArticlePage({
   const isAiMarketResetArticle =
     article.slug === "ai-bubble-or-market-reset-us-equity-selloff";
   const isMultiAssetOutlook = article.slug === "gold-silver-brent-palm-oil-outlook-2027";
+  const isCopperOutlook = article.slug === "high-grade-copper-march-2027-outlook";
   const isGulfOilRiskPremiumArticle =
     article.slug === "why-oil-still-prices-risk-after-gulf-exports-recover";
   const isSawitEcoThermArticle =
@@ -179,6 +181,8 @@ export default async function ResearchArticlePage({
     article.slug === "why-gold-dropped-after-nfp-xauusd-liquidity-shock";
   const keyPoints = authorityResource
     ? authorityResource.keyPoints
+    : isCopperOutlook
+    ? copperPoints
     : isMultiAssetOutlook
     ? multiAssetPoints
     : isAiMarketResetArticle
@@ -204,6 +208,8 @@ export default async function ResearchArticlePage({
       : cmeSingleStockFuturesKeyPoints;
   const sources = authorityResource
     ? authorityResource.sources
+    : isCopperOutlook
+    ? copperSources
     : isMultiAssetOutlook
     ? multiAssetSources
     : isAiMarketResetArticle
@@ -229,6 +235,8 @@ export default async function ResearchArticlePage({
       : cmeSingleStockFuturesSources;
   const content = authorityResource ? (
     <MalaysiaTradingAuthorityArticle resource={authorityResource} />
+  ) : isCopperOutlook ? (
+    <CopperOutlook />
   ) : isMultiAssetOutlook ? (
     <MultiAssetOutlook />
   ) : isAiMarketResetArticle ? (
@@ -260,6 +268,8 @@ export default async function ResearchArticlePage({
       category={article.category}
       title={article.shortTitle}
     />
+  ) : isCopperOutlook ? (
+    <CopperCover />
   ) : isMultiAssetOutlook ? (
     <MultiAssetCover />
   ) : isAiMarketResetArticle ? (

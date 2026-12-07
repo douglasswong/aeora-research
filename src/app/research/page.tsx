@@ -10,6 +10,7 @@ import { CrudeOilCrossroadsCover } from "@/components/CrudeOilCrossroadsCover";
 import { GoldSilverRelativeValueCover } from "@/components/GoldSilverRelativeValueCover";
 import { AiMarketResetCover } from "@/components/AiMarketResetCover";
 import { MultiAssetCover } from "@/content/research/MultiAssetOutlook";
+import { CopperCover } from "@/content/research/CopperOutlook";
 import { MarketsRallyCover } from "@/components/MarketsRallyCover";
 import { NfpGoldLiquidityShockCover } from "@/components/NfpGoldLiquidityShockCover";
 import { ResearchCover } from "@/components/ResearchCover";
@@ -92,6 +93,8 @@ export default function ResearchPage() {
             </div>
             {latestArticle.slug === "why-tanker-freight-matters-for-oil-prices" ? (
               <TankerFreightCover articleCover={false} />
+            ) : latestArticle.slug === "high-grade-copper-march-2027-outlook" ? (
+              <CopperCover articleCover={false} />
             ) : latestArticle.slug === "gold-silver-brent-palm-oil-outlook-2027" ? (
               <MultiAssetCover articleCover={false} />
             ) : latestArticle.slug ===
