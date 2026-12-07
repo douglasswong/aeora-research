@@ -32,7 +32,7 @@ const markets = [
 
 export function MultiAssetCover({ articleCover = true }: { articleCover?: boolean }) {
   return <figure className="multi-cover" aria-label="Gold, silver, oil and palm oil outlook cover">
-    <div className="multi-cover__media"><Image src="/research/four-commodity-outlook-december-2026.png" alt="Illustrative gold and silver bars with oil samples and a palm frond" fill priority={articleCover} sizes="(max-width: 720px) 100vw, 1200px" /><div className="multi-cover__heading"><span>AEORA RESEARCH / 01 DEC 2026</span><strong>FOUR MARKETS.<br />FOUR SETUPS.</strong><p>Gold / Silver / Brent / FCPO</p></div></div>
+    <div className="multi-cover__media"><Image src="/research/four-commodity-outlook-december-2026.png" alt="Illustrative gold and silver bars with oil samples and a palm frond" fill priority={articleCover} sizes="(max-width: 720px) 100vw, 1200px" /></div>
     <figcaption>Original illustrative image for this research note. Not a depiction of a specific commodity holding or market event.</figcaption>
   </figure>;
 }

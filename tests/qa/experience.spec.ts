@@ -1,6 +1,15 @@
 import { expect, test } from "@playwright/test";
 import { openPage } from "./helpers";
 
+test("featured research cover does not repeat its listing headline", async ({ page }) => {
+  await openPage(page, "/research");
+  const feature = page.locator(".research-feature");
+  const heading = await feature.locator("h3").innerText();
+  const coverText = await feature.locator("figure").innerText();
+  const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "");
+  expect(normalize(coverText)).not.toContain(normalize(heading));
+});
+
 for (const width of [390, 898, 1280, 1440]) {
   test(`metric explanations fit at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

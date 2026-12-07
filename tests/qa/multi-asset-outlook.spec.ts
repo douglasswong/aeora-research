@@ -17,6 +17,7 @@ for (const viewport of [{ name: "desktop", width: 1440, height: 1000 }, { name: 
     await expect(page.getByText("Silver (XAG)")).toBeVisible();
     await expect(page.getByText("Brent (UKOIL)")).toBeVisible();
     await expect(page.locator(".multi-cover img")).toHaveJSProperty("complete", true);
+    await expect(page.locator(".multi-cover__heading")).toHaveCount(0);
     await expect.poll(() => page.locator(".multi-cover img").evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(page.getByText("RM4,264", { exact: false }).first()).toBeVisible();
     await expectNoHorizontalOverflow(page);
@@ -30,6 +31,7 @@ test("published note appears in the research hub and sitemap", async ({ page }, 
   const feature = page.locator(".research-feature");
   await expect(feature).toHaveAttribute("href", path);
   await expect(feature.locator(".multi-cover img")).toHaveAttribute("alt", /gold and silver bars/i);
+  await expect(feature.locator(".multi-cover__heading")).toHaveCount(0);
   await expect.poll(() => feature.locator(".multi-cover img").evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expectNoHorizontalOverflow(page);
   await capturePage(page, testInfo, "multi-asset-research-hub-mobile");
