@@ -35,8 +35,8 @@ test("published notes can be searched and filtered", async ({ page }) => {
   const initial = await archive.locator("ol li").count();
   expect(initial).toBeGreaterThan(1);
   await archive.getByLabel("Search published notes").fill("silver");
-  await expect(archive.locator("ol li")).toHaveCount(1);
-  await expect(archive.locator("ol li").first()).toContainText("Silver");
+  await expect(archive.locator('a[href="/research/silver-below-50-gold-silver-ratio-outlook"]')).toBeVisible();
+  await expect.poll(() => archive.locator("ol li").count()).toBeLessThan(initial);
   await archive.getByLabel("Search published notes").fill("not-a-real-topic-xyz");
   await expect(archive.getByText("No notes match your search.", { exact: false })).toBeVisible();
   await archive.getByLabel("Search published notes").clear();

@@ -27,10 +27,13 @@ export function ResearchArchive({ articles }: { articles: readonly ResearchArtic
         {visible.map((article) => (
           <li key={article.slug}>
             <Link href={`/research/${article.slug}`}>
-              <span className="research-archive__number">Note {article.noteNumber}</span>
+              <span className="research-archive__number">
+                <span>Note {article.noteNumber}</span>
+                <span className="research-archive__meta">{article.category}<br /><time dateTime={article.publishedAt}>{article.displayDate}</time></span>
+              </span>
               <span className="research-archive__detail">
-                <span className="research-archive__meta">{article.category} / <time dateTime={article.publishedAt}>{article.displayDate}</time></span>
                 <strong>{article.title}</strong>
+                <span className="research-archive__excerpt">{article.excerpt}</span>
               </span>
               <span className="research-archive__action">
                 <span className="research-archive__reading-time">{article.readingTime}</span>

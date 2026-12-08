@@ -15,12 +15,15 @@ import { MarketsRallyCover } from "@/components/MarketsRallyCover";
 import { NfpGoldLiquidityShockCover } from "@/components/NfpGoldLiquidityShockCover";
 import { ResearchCover } from "@/components/ResearchCover";
 import { ResearchArchive } from "@/components/ResearchArchive";
+import { ScrollRevealController } from "@/components/ScrollRevealController";
 import { SawitEcoThermCover } from "@/components/SawitEcoThermCover";
 import { TankerFreightCover } from "@/components/TankerFreightCover";
 import { WarshFedQ42026Cover } from "@/components/WarshFedQ42026Cover";
 import { WtiCrudeOilCover } from "@/content/research/WtiCrudeOilOutlook";
 import { RESEARCH_ARTICLES } from "@/lib/research";
 import { SITE_URL } from "@/lib/site";
+
+const RESEARCH_FRAMEWORK_REVEALS = [".research-framework__intro", ".research-framework__list > li"] as const;
 
 export const metadata: Metadata = {
   title: "Research | Aeora Research Market Intelligence",
@@ -168,14 +171,13 @@ export default function ResearchPage() {
                       <span className="research-authority__meta">
                         <span>{article.noteNumber}</span>
                         <span>{article.category}</span>
-                        <ResearchViewCount slug={article.slug} />
                       </span>
                       <div className="research-authority__content">
                         <h3>{article.title}</h3>
-                        <p>{article.excerpt}</p>
                       </div>
-                      <span className="research-authority__action" aria-hidden="true">
-                        Read guide
+                      <span className="research-authority__action">
+                        <ResearchViewCount slug={article.slug} />
+                        <span aria-hidden="true">Read guide</span>
                       </span>
                     </Link>
                   </li>
@@ -188,6 +190,7 @@ export default function ResearchPage() {
       </section>
 
       <section className="research-framework-section section section--ruled">
+        <ScrollRevealController rootSelector=".research-framework-section" revealSelectors={RESEARCH_FRAMEWORK_REVEALS} />
         <div className="section__inner research-framework">
           <div className="research-framework__intro">
             <p className="section-kicker">Research framework</p>
