@@ -1,0 +1,94 @@
+.usdt-page { background: #f5f7f7; color: #0a1117; }
+.usdt-intro { padding: 76px 0 38px; }
+.usdt-intro__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 0.5fr); gap: 72px; align-items: end; }
+.usdt-intro__content { position: relative; isolation: isolate; }
+.usdt-intro__watermark { position: absolute; z-index: -1; top: -60px; left: 200px; color: #078c70; opacity: 0.09; font-size: 200px; line-height: 1; pointer-events: none; }
+.usdt-intro h1 { margin: 30px 0 16px; font-size: 64px; line-height: 1.05; font-weight: 400; letter-spacing: 0; }
+.usdt-intro__lead { margin: 0 0 12px; font-size: 24px; line-height: 1.35; }
+.usdt-intro__copy { max-width: 540px; margin: 0; font-size: 17px; line-height: 1.7; }
+.usdt-intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 30px; }
+.usdt-intro__rate { box-shadow: 0 0 14px rgba(0, 167, 127, 0.28); }
+.usdt-intro__phone { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 650; text-decoration: none; }
+.usdt-intro__phone-number { text-decoration: underline; text-underline-offset: 4px; }
+.usdt-intro__phone-mark { display: inline-grid; width: 19px; height: 19px; place-items: center; border-radius: 50%; background: #1877d2; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; }
+.usdt-intro__facts-heading { margin: 0 0 13px; color: #5e6a6b; font-size: 12px; font-weight: 600; }
+.usdt-quick-facts { margin: 0; border-top: 1px solid #aeb9b7; }
+.usdt-quick-facts > div { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid #cbd1d0; }
+.usdt-quick-facts dt { color: #4f5c60; font-size: 13px; line-height: 1.5; }
+.usdt-quick-facts dd { margin: 0; text-align: right; font-size: 16px; line-height: 1.45; }
+.usdt-quick-facts dd span { font-size: 13px; white-space: nowrap; }
+.usdt-section { padding: 72px 0; }
+.usdt-process { padding-top: 0; }
+.usdt-exchange-visual { display: grid; grid-template-columns: 1fr minmax(100px, 2fr) 1fr; align-items: center; gap: 36px; min-height: 150px; margin: 0 0 48px; padding: 22px 8%; }
+.usdt-exchange-visual__currency { display: flex; flex-direction: column; gap: 8px; }
+.usdt-exchange-visual__label { display: flex; align-items: center; gap: 10px; }
+.usdt-exchange-visual__label img { display: block; flex: none; object-fit: contain; }
+.usdt-exchange-visual__currency span { font-size: 38px; font-weight: 400; line-height: 1; }
+.usdt-exchange-visual__currency small { color: #52605e; font-size: 12px; }
+.usdt-exchange-visual__currency--right { text-align: right; }
+.usdt-exchange-visual__currency--right .usdt-exchange-visual__label { justify-content: flex-end; }
+.usdt-exchange-visual__routes { display: grid; gap: 18px; }
+.usdt-exchange-visual__route { position: relative; height: 1px; background: #bfcac7; }
+.usdt-exchange-visual__route span { position: absolute; top: 50%; color: #008766; font-size: 24px; line-height: 1; }
+.usdt-exchange-visual__route--out span { left: 0; transform: translateY(-53%); }
+.usdt-exchange-visual__route--back span { right: 0; transform: translateY(-53%); }
+@keyframes usdt-transfer-out { 0% { left: 0; opacity: 0; } 12%, 82% { opacity: 1; } 100% { left: calc(100% - 1em); opacity: 0; } }
+@keyframes usdt-transfer-back { 0% { right: 0; opacity: 0; } 12%, 82% { opacity: 1; } 100% { right: calc(100% - 1em); opacity: 0; } }
+@keyframes usdt-rate-glow { 0%, 100% { box-shadow: 0 0 10px rgba(0, 167, 127, 0.2); } 50% { box-shadow: 0 0 20px rgba(0, 167, 127, 0.48); } }
+.usdt-section__header h2, .usdt-contact h2 { margin: 14px 0 0; font-size: 34px; line-height: 1.18; font-weight: 400; letter-spacing: 0; }
+.usdt-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 36px 0 28px; padding: 0; list-style: none; }
+.usdt-steps li { border-top: 1px solid #aeb9b7; padding-top: 18px; }
+.usdt-steps li > span { color: #08765d; font-size: 12px; font-weight: 700; }
+.usdt-steps h3, .usdt-details h3 { margin: 15px 0 8px; font-size: 17px; line-height: 1.35; font-weight: 600; }
+.usdt-steps p, .usdt-details p, .usdt-kyc p, .usdt-kyc li, .usdt-contact p:not(.section-kicker) { margin: 0; font-size: 15px; line-height: 1.75; }
+.usdt-notice { margin: 0; padding: 17px 20px; border-left: 3px solid #00a77f; background: #e8efed; font-size: 15px; line-height: 1.65; }
+.usdt-arrangements { background: #fff; }
+.usdt-split { display: grid; grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1.35fr); gap: 80px; }
+.usdt-details > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid #d6dcda; }
+.usdt-details h3 { margin: 0; }
+.usdt-details ul { margin: 0; padding-left: 19px; font-size: 15px; line-height: 1.7; }
+.usdt-details li + li { margin-top: 7px; }
+.usdt-details li::marker { color: #008766; }
+.usdt-kyc { color: #f5f7f7; background: #0b1419; }
+.usdt-kyc .section-kicker { color: #49e3b4; }
+.usdt-kyc .usdt-section__header > p:not(.section-kicker) { max-width: 360px; margin-top: 20px; color: #d1dbd8; }
+.usdt-kyc__body { border-top: 1px solid #45514e; padding-top: 22px; }
+.usdt-kyc__body ul { margin: 20px 0; padding-left: 20px; }
+.usdt-kyc__body li { padding-left: 4px; margin: 5px 0; }
+.usdt-link { display: inline-block; margin-top: 22px; color: #63efc1; text-decoration: underline; text-underline-offset: 5px; }
+.usdt-contact { padding: 65px 0; background: #f5f7f7; }
+.usdt-contact__inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+.usdt-contact p:not(.section-kicker) { max-width: 580px; margin-top: 15px; }
+@media (prefers-reduced-motion: no-preference) {
+  .usdt-intro__rate { animation: usdt-rate-glow 3.4s ease-in-out infinite; }
+  .usdt-exchange-visual__route--out span { animation: usdt-transfer-out 5s ease-in-out infinite; }
+  .usdt-exchange-visual__route--back span { animation: usdt-transfer-back 5s ease-in-out infinite; }
+  .usdt-page[data-usdt-motion="observer"] [data-usdt-reveal] { transition: transform 550ms ease; transition-delay: var(--usdt-reveal-delay, 0ms); }
+  .usdt-page[data-usdt-motion="observer"] [data-usdt-reveal="pending"] { transform: translateY(14px); }
+  .usdt-page[data-usdt-motion="observer"] [data-usdt-reveal="revealed"] { transform: none; }
+  .usdt-page .button, .usdt-intro__phone, .usdt-link { transition: transform 180ms ease, color 180ms ease, background-color 180ms ease; }
+  .usdt-page .button:hover, .usdt-page .button:focus-visible { transform: translateY(-2px); }
+}
+@media (max-width: 760px) {
+  .usdt-intro { padding: 48px 0 24px; }
+  .usdt-intro__grid, .usdt-split { grid-template-columns: 1fr; gap: 34px; }
+  .usdt-intro h1 { margin-top: 24px; font-size: 44px; }
+  .usdt-intro__watermark { top: -38px; left: 145px; font-size: 150px; }
+  .usdt-intro__lead { font-size: 21px; }
+  .usdt-section { padding: 50px 0; }
+  .usdt-process { padding-top: 0; }
+  .usdt-exchange-visual { grid-template-columns: auto minmax(24px, 1fr) auto; gap: 12px; min-height: 110px; margin-bottom: 32px; padding: 20px 0; }
+  .usdt-exchange-visual__label { gap: 6px; }
+  .usdt-exchange-visual__label img { width: 22px; height: auto; }
+  .usdt-exchange-visual__currency span { font-size: 25px; }
+  .usdt-exchange-visual__currency small { font-size: 11px; }
+  .usdt-section__header h2, .usdt-contact h2 { font-size: 29px; }
+  .usdt-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 20px; }
+  .usdt-details > div { grid-template-columns: 1fr; gap: 8px; }
+  .usdt-contact { padding: 50px 0; }
+  .usdt-contact__inner { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 380px) {
+  .usdt-intro h1 { font-size: 38px; }
+  .usdt-steps { grid-template-columns: 1fr; }
+}

@@ -521,7 +521,8 @@ export const FOOTER_NAV_ITEMS = [
   EVENT_NAV_ITEM,
   OTHER_SERVICES_NAV_ITEM,
   COURSES_NAV_ITEM,
-  KF_ONBOARDING_NAV_ITEM
+  KF_ONBOARDING_NAV_ITEM,
+  { href: "/usdtmyr", label: "USDT / MYR" }
 ] as const;
 
 export const PILLARS = [
