@@ -74,7 +74,7 @@ export const RESEARCH_NAV_ITEM = {
 } as const;
 
 export const EVENT_NAV_ITEM = {
-  label: "Event",
+  label: "Past Event",
   href: "/atfx-wtc"
 } as const;
 
