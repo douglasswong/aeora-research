@@ -80,7 +80,7 @@ test("homepage metric qualifiers and AUM precision remain accurate", async ({
   const propTraderMetric = page.locator(
     '.numbers__item:has(p[aria-label="Number of Prop Traders"])'
   );
-  const aumMetric = page.locator('.numbers__item:has(p:text-is("Current AUM"))');
+  const aumMetric = page.locator('.numbers__item:has(p:text-is("Latest AUM"))');
 
   await propTraderMetric.scrollIntoViewIfNeeded();
   await expect(propTraderMetric.locator(".numbers__label-line")).toHaveText([
@@ -98,12 +98,13 @@ test("homepage metric qualifiers and AUM precision remain accurate", async ({
   ).resolves.toBe(true);
 
   await expect(annualTargetMetric.locator(".numbers__note")).toHaveText(
-    "* Estimated company portfolio ROI: +18.77% YTD"
+    "* Estimated company portfolio ROI: +18.77% (2026 YTD)"
   );
   await expect(aumMetric.locator(".numbers__value-main")).toHaveText("2.38");
   await expect(aumMetric.locator(".numbers__value-suffix")).toHaveText(
     "mil MYR+"
   );
+  await expect(aumMetric.locator(".numbers__note")).toHaveText("* Last reported in 2026");
 });
 
 test("homepage metrics keep four desktop columns and include monthly volume", async ({
@@ -141,7 +142,7 @@ test("homepage metrics keep four desktop columns and include monthly volume", as
 
   const ytdNote = monthlyVolumeMetric.locator(".numbers__note");
 
-  await expect(ytdNote).toHaveText("* Actual YTD data");
+  await expect(ytdNote).toHaveText("* Actual 2026 YTD data");
   await expect(ytdNote).toHaveCSS("white-space", "nowrap");
   await expect(
     ytdNote.evaluate((element) => element.scrollWidth <= element.clientWidth)

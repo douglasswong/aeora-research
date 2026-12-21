@@ -136,7 +136,7 @@ export default function PrivacyPage() {
           <aside className="terms__aside" aria-label="Privacy information">
             <p className="section-kicker">Website privacy</p>
             <p>
-              Last updated: <time dateTime="2026-10-29">{lastUpdated}</time>
+              Last updated: <time dateTime="2026-11-17">{lastUpdated}</time>
             </p>
             <Link href="/#connect">Contact Aeora Research</Link>
           </aside>

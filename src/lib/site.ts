@@ -653,7 +653,7 @@ export const NUMBERS = [
     from: 15,
     to: 30,
     suffix: "%",
-    note: "* Estimated company portfolio ROI: +18.77% YTD"
+    note: "* Estimated company portfolio ROI: +18.77% (2026 YTD)"
   },
   {
     label: "Avg Monthly Volume",
@@ -662,7 +662,7 @@ export const NUMBERS = [
     from: 500,
     to: 1000,
     suffix: "lots",
-    note: "* Actual YTD data",
+    note: "* Actual 2026 YTD data",
     noteNoWrap: true
   },
   {
@@ -675,12 +675,12 @@ export const NUMBERS = [
     noteNoWrap: true
   },
   {
-    label: "Current AUM",
+    label: "Latest AUM",
     kind: "decimal",
     value: 2.38,
     decimalPlaces: 2,
     suffix: "mil MYR+",
-    note: "still growing"
+    note: "* Last reported in 2026"
   }
 ] as const;
 

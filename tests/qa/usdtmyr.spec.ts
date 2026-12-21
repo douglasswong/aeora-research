@@ -65,6 +65,7 @@ test("USDT/MYR page is discoverable and indexable", async ({ page, request }) =>
   const otherServicesIndex = footerLinks.findIndex((label) => label.trim() === "Other Services");
   expect(otherServicesIndex).toBeGreaterThanOrEqual(0);
   expect(footerLinks[otherServicesIndex + 1].trim()).toBe("USDT / MYR");
+  await expect(page.locator(".site-footer__copyright")).toContainText(`© ${Math.max(2027, new Date().getFullYear())} Aeora Research. All rights reserved.`);
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBeTruthy();
   expect(await sitemap.text()).toContain("https://aeora-research.com/usdtmyr");

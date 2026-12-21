@@ -14,7 +14,7 @@ import {
   SOCIAL_CHANNELS
 } from "@/lib/site";
 
-const currentYear = new Date().getFullYear();
+const currentYear = Math.max(2027, new Date().getFullYear());
 
 type SocialChannel = (typeof SOCIAL_CHANNELS)[number];
 

@@ -18,12 +18,19 @@ for (const width of [390, 898, 1280, 1440]) {
     const metric = page.locator('.numbers__item:has(p[aria-label="Avg Annual Portfolio Target"])');
     await metric.scrollIntoViewIfNeeded();
     const note = metric.locator(".numbers__note");
-    await expect(note).toHaveText("* Estimated company portfolio ROI: +18.77% YTD");
+    await expect(note).toHaveText("* Estimated company portfolio ROI: +18.77% (2026 YTD)");
     expect(await note.evaluate((element) => {
       const noteBox = element.getBoundingClientRect();
       const cardBox = element.closest(".numbers__item")!.getBoundingClientRect();
       return noteBox.left >= cardBox.left && noteBox.right <= cardBox.right && noteBox.bottom <= cardBox.bottom;
     })).toBe(true);
+    for (const metricNote of await page.locator(".numbers__note").all()) {
+      expect(await metricNote.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        const item = element.closest(".numbers__item")!.getBoundingClientRect();
+        return element.scrollWidth <= element.clientWidth + 1 && box.right <= item.right && box.bottom <= item.bottom;
+      })).toBe(true);
+    }
     await openPage(page, "/pinnacle");
     await expect(page.getByText("Latest class students who proceeded with onboarding")).toBeVisible();
   });
