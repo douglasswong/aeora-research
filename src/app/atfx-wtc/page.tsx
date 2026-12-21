@@ -6,8 +6,6 @@ import { ScrollRevealController } from "@/components/ScrollRevealController";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_URL } from "@/lib/site";
 
-const REGISTRATION_URL =
-  "https://login-gm.atfx.com/register?redirect_uri=applyLive&invitationCode=Pg8EBMac47Nn7SQCx2Plb3GK7xAQoIyD3OcUhX%2FAuM4%3D";
 const WHATSAPP_URL = "https://wa.me/60198899296";
 const CAMPAIGN_ASSET_PATH = "/campaigns/atfx-world-trading-cup";
 const ENGLISH_POSTER_SRC = `${CAMPAIGN_ASSET_PATH}/atfx-world-trading-cup-en-20260902.jpg`;
@@ -19,21 +17,21 @@ const STAGES = [
     name: "Regional Qualifiers",
     dates: "17 Aug - 2 Oct 2026",
     detail:
-      "The top three traders by profit percentage return in each sub-region advance to Stage 2."
+      "The published rules stated that the top three traders by profit percentage return in each sub-region would advance to Stage 2."
   },
   {
     number: "02",
     name: "Regional Finals",
     dates: "14 Oct - 13 Nov 2026",
     detail:
-      "The top three traders in each region share USD 10,000 and receive a travel package to the World Finals."
+      "The published campaign listed USD 10,000 and travel packages for the top three traders in each region."
   },
   {
     number: "03",
     name: "World Finals",
     dates: "December 2026",
     detail:
-      "Five finalists compete for a combined USD 160,000. Exact competition dates will be announced by ATFX."
+      "The published campaign listed five finalists competing for a combined USD 160,000."
   }
 ] as const;
 
@@ -70,24 +68,24 @@ const WTC_REVEAL_SELECTORS = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: "ATFX World Trading Cup 2026 | Register via Aeora Research",
+  title: "ATFX World Trading Cup 2026 | Campaign Archive | Aeora Research",
   description:
-    "Register for the ATFX World Trading Cup 2026 through Aeora Research's dedicated trader link. Review competition dates, entry requirements, posters and official terms.",
+    "Archive of the completed ATFX World Trading Cup 2026, including published campaign dates, entry requirements, posters and terms.",
   alternates: {
     canonical: "/atfx-wtc"
   },
   openGraph: {
     title: "ATFX World Trading Cup 2026 | Aeora Research",
     description:
-      "Three stages, regional qualifiers and a world final. Review the official campaign information and register through Aeora Research's dedicated ATFX link.",
+      "Review archived campaign information for the ATFX World Trading Cup 2026, including dates, posters and terms.",
     url: `${SITE_URL}/atfx-wtc`,
     type: "website",
     images: [
       {
-        url: ENGLISH_POSTER_SRC,
-        width: 2160,
-        height: 5400,
-        alt: "ATFX World Trading Cup 2026"
+        url: `${CAMPAIGN_ASSET_PATH}/atfx-world-trading-cup-regions.png`,
+        width: 1552,
+        height: 488,
+        alt: "ATFX World Trading Cup 2026 campaign archive"
       }
     ]
   }
@@ -112,7 +110,7 @@ export default function WorldTradingCupPage() {
           <section className="wtc-hero" aria-labelledby="wtc-title">
             <Image
               className="wtc-hero__image"
-              src={ENGLISH_POSTER_SRC}
+              src={`${CAMPAIGN_ASSET_PATH}/atfx-world-trading-cup-regions.png`}
               alt=""
               fill
               priority
@@ -121,31 +119,24 @@ export default function WorldTradingCupPage() {
             />
             <div className="wtc-hero__veil" aria-hidden="true" />
             <div className="section__inner wtc-hero__inner">
-              <p className="wtc-kicker">ATFX World Trading Cup 2026</p>
+              <p className="wtc-kicker">Campaign archive</p>
               <h1 id="wtc-title">
                 <span className="wtc-hero__title-line wtc-hero__title-line--primary">
-                  Trade for your region.
+                  ATFX World Trading Cup
                 </span>
                 <span className="wtc-hero__title-line wtc-hero__title-line--accent">
-                  Advance to the world stage.
+                  2026 campaign archive.
                 </span>
               </h1>
               <p className="wtc-hero__lead">
-                A three-stage global trading competition organised by ATFX.
-                Register through AEORA&apos;s dedicated trader link for the
-                Southeast Asia region.
+                The ATFX World Trading Cup 2026 has ended. This page preserves
+                the published campaign information for reference.
               </p>
               <div className="wtc-hero__dates" aria-label="Important dates">
                 <p>
-                  <span>Pre-registration until</span>
-                  <strong>14 September 2026*</strong>
-                  <span className="wtc-hero__urgency">
-                    <span
-                      className="wtc-hero__urgency-dot"
-                      aria-hidden="true"
-                    />
-                    Registration extended
-                  </span>
+                  <span>Stage 1 registration deadline</span>
+                  <strong>14 September 2026</strong>
+                  <span>Deadline passed</span>
                 </p>
                 <p>
                   <span>Stage 1 competition</span>
@@ -155,11 +146,9 @@ export default function WorldTradingCupPage() {
               <div className="wtc-actions">
                 <a
                   className="button wtc-button wtc-button--gold"
-                  href={REGISTRATION_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#terms-title"
                 >
-                  Register with ATFX
+                  View archived terms
                 </a>
                 <a
                   className="button wtc-button wtc-button--ghost"
@@ -171,23 +160,19 @@ export default function WorldTradingCupPage() {
                 </a>
               </div>
               <p className="wtc-hero__note">
-                *Extended pre-registration is subject to ATFX eligibility,
-                account approval and the official campaign terms.
+                This page does not describe a current event or registration.
               </p>
             </div>
           </section>
 
-          <aside className="wtc-window" aria-label="Late registration timing">
+          <aside className="wtc-window" aria-label="Campaign status">
             <div className="section__inner wtc-window__inner">
-              <p className="wtc-window__label">A later start remains possible</p>
-              <p className="wtc-window__date">10 trading days are still required</p>
+              <p className="wtc-window__label">Campaign archive</p>
+              <p className="wtc-window__date">This event has ended</p>
               <p className="wtc-window__guidance">
-                <strong>Example: begin trading on 21 September.</strong> Trading
-                on 21-25 September and 28 September-2 October provides ten
-                separate trading days before Stage 1 closes. Register by the
-                stated deadline; starting later simply means a shorter
-                performance window, subject to market availability, ATFX
-                account approval and all official rules.
+                The published registration deadline was 14 September 2026 and
+                Stage 1 ended on 2 October 2026. This page is retained for
+                reference, not as an invitation to register.
               </p>
             </div>
           </aside>
@@ -197,12 +182,11 @@ export default function WorldTradingCupPage() {
               <div className="wtc-region__heading">
                 <div>
                   <p className="wtc-kicker">Regional competition</p>
-                  <h2 id="region-title">Compete in Southeast Asia.</h2>
+                  <h2 id="region-title">Southeast Asia region.</h2>
                 </div>
                 <p>
-                  AEORA&apos;s dedicated registration pathway is intended for
-                  eligible traders entering ATFX&apos;s Southeast Asia regional
-                  competition.
+                  The published campaign included a Southeast Asia regional
+                  competition. This summary is provided for historical reference.
                 </p>
               </div>
               <figure className="wtc-region__banner">
@@ -223,8 +207,8 @@ export default function WorldTradingCupPage() {
                 <p className="section-kicker">Competition route</p>
                 <h2 id="route-title">From regional qualifier to world final.</h2>
                 <p>
-                  Each stage narrows the field through performance under a
-                  defined set of account and trading requirements.
+                  The published campaign described three stages, with account
+                  and trading requirements for each stage.
                 </p>
               </div>
               <div className="wtc-route__grid">
@@ -249,7 +233,7 @@ export default function WorldTradingCupPage() {
                 <p className="section-kicker section-kicker--dark">
                   Stage 1 essentials
                 </p>
-                <h2 id="entry-title">Know the rules before you enter.</h2>
+                <h2 id="entry-title">The published entry requirements.</h2>
                 <p>
                   All times follow GMT+8 / MT5 server time. The English version
                   of the official terms prevails if there is any discrepancy.
@@ -372,9 +356,8 @@ export default function WorldTradingCupPage() {
                 <p className="section-kicker">Official terms</p>
                 <h2 id="terms-title">Read the complete promotion terms.</h2>
                 <p>
-                  This page is a practical summary only. Review the complete
-                  ATFX terms and conditions before registering, funding or
-                  trading the competition account.
+                  This archived page is a practical summary only. Review the
+                  published ATFX terms and conditions for the original campaign.
                 </p>
                 <div className="wtc-actions">
                   <a
@@ -406,22 +389,14 @@ export default function WorldTradingCupPage() {
           <section className="wtc-support" aria-labelledby="support-title">
             <div className="section__inner wtc-support__inner">
               <div>
-                <p className="wtc-kicker">Registration support</p>
-                <h2 id="support-title">Ready to enter?</h2>
+                <p className="wtc-kicker">Campaign enquiries</p>
+                <h2 id="support-title">Questions about this archive?</h2>
                 <p>
-                  Use AEORA&apos;s dedicated ATFX registration link. For help
-                  with the process, contact Douglas directly on WhatsApp.
+                  Contact Douglas on WhatsApp for questions about the archived
+                  campaign.
                 </p>
               </div>
               <div className="wtc-actions">
-                <a
-                  className="button wtc-button wtc-button--gold"
-                  href={REGISTRATION_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Register with ATFX
-                </a>
                 <a
                   className="button wtc-button wtc-button--ghost"
                   href={WHATSAPP_URL}
@@ -445,8 +420,8 @@ export default function WorldTradingCupPage() {
                 appropriate.
               </p>
               <p>
-                The ATFX World Trading Cup is organised and administered by AT
-                Global Markets LLC / ATFX. Aeora Research provides a dedicated
+                The ATFX World Trading Cup was organised and administered by AT
+                Global Markets LLC / ATFX. Aeora Research provided a dedicated
                 registration pathway and participant support; it does not
                 administer the competition, determine eligibility or award
                 prizes.
