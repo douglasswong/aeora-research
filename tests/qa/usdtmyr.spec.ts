@@ -61,6 +61,10 @@ test("USDT/MYR page is discoverable and indexable", async ({ page, request }) =>
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://aeora-research.com/usdtmyr");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /index,\s*follow/);
   await expect(page.locator("footer").getByRole("link", { name: "USDT / MYR" })).toHaveAttribute("href", "/usdtmyr");
+  const footerLinks = await page.locator('nav[aria-label="Footer navigation"] a').allTextContents();
+  const otherServicesIndex = footerLinks.findIndex((label) => label.trim() === "Other Services");
+  expect(otherServicesIndex).toBeGreaterThanOrEqual(0);
+  expect(footerLinks[otherServicesIndex + 1].trim()).toBe("USDT / MYR");
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBeTruthy();
   expect(await sitemap.text()).toContain("https://aeora-research.com/usdtmyr");
