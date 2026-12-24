@@ -53,7 +53,7 @@ export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
     socialImageWidth: 1672,
     socialImageHeight: 941,
     tags: ["2026 prop trading recap", "Nasdaq trading", "gold trading", "risk management", "trading process"],
-    draft: false
+    draft: true
   },
   {
     slug: "high-grade-copper-march-2027-outlook",

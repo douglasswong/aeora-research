@@ -85,7 +85,7 @@ type ResearchArticlePageProps = {
 };
 
 export function generateStaticParams() {
-  return RESEARCH_ARTICLES.map((article) => ({
+  return RESEARCH_ARTICLES.filter((article) => !article.draft).map((article) => ({
     slug: article.slug
   }));
 }
@@ -96,7 +96,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getResearchArticle(slug);
 
-  if (!article) {
+  if (!article || article.draft) {
     return {};
   }
 
@@ -154,7 +154,7 @@ export default async function ResearchArticlePage({
   const { slug } = await params;
   const article = getResearchArticle(slug);
 
-  if (!article) {
+  if (!article || article.draft) {
     notFound();
   }
 
