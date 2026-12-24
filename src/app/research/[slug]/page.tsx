@@ -120,7 +120,7 @@ export async function generateMetadata({
       url: `${SITE_URL}/research/${article.slug}`,
       siteName: "Aeora Research",
       publishedTime: article.publishedAt,
-      modifiedTime: article.publishedAt,
+      modifiedTime: article.modifiedAt ?? article.publishedAt,
       authors: [article.author],
       section: article.category,
       images: [
@@ -329,7 +329,7 @@ export default async function ResearchArticlePage({
       headline: article.title,
       description: article.description,
       datePublished: article.publishedAt,
-      dateModified: article.publishedAt,
+      dateModified: article.modifiedAt ?? article.publishedAt,
       mainEntityOfPage: articleUrl,
       articleSection: article.category,
       image: `${SITE_URL}${socialImage}`,

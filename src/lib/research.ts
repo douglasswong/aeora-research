@@ -19,6 +19,7 @@ export type ResearchArticle = {
   category: string;
   author: string;
   publishedAt: string;
+  modifiedAt?: string;
   displayDate: string;
   readingTime: string;
   noteNumber: string;
@@ -37,23 +38,24 @@ export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
   {
     slug: "aeora-2026-prop-desk-trading-recap",
     viewId: "research-014",
-    title: "AEORA 2026 Trading Recap: Trades, Mistakes and Lessons",
-    shortTitle: "2026 Trading Recap",
+    title: "2026 Outright Trading Recap",
+    shortTitle: "2026 Outright Trading Recap",
     subtitle: "A closer look at one account's trading decisions",
     description: "From Nasdaq and gold to Bitcoin and Brent, a reflection on how conviction, position sizing and execution shaped a multi-asset trading year.",
     excerpt: "A year-to-date review of the decisions behind one account's multi-asset trading.",
     category: "Trading Process",
     author: "Aeora Research Team",
     publishedAt: "2026-12-24",
+    modifiedAt: "2026-12-25",
     displayDate: "24 December 2026",
     readingTime: "7 min read",
     noteNumber: "14",
-    seoTitle: "2026 Trading Recap: Trades, Mistakes and Lessons",
+    seoTitle: "2026 Outright Trading Recap",
     socialImage: "/research/2026-trading-recap-cover.png",
     socialImageWidth: 1672,
     socialImageHeight: 941,
     tags: ["2026 prop trading recap", "Nasdaq trading", "gold trading", "risk management", "trading process"],
-    draft: true
+    draft: false
   },
   {
     slug: "high-grade-copper-march-2027-outlook",

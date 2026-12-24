@@ -28,13 +28,12 @@ for (const viewport of [{ name: "desktop", width: 1440, height: 1000 }, { name: 
   });
 }
 
-test("copper is featured in the hub with the correct image and sitemap entry", async ({ page }, testInfo) => {
+test("copper remains in the research archive and sitemap", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openPage(page, "/research");
-  const feature = page.locator(".research-feature");
-  await expect(feature).toHaveAttribute("href", path);
-  await expect(feature.locator(".copper-cover img")).toHaveAttribute("alt", /copper sheets and wire/i);
-  await expect.poll(() => feature.locator(".copper-cover img").evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const archiveLink = page.locator(`.research-archive a[href="${path}"]`);
+  await expect(archiveLink).toBeVisible();
+  await expect(archiveLink).toContainText("Copper Outlook");
   await expectNoHorizontalOverflow(page);
   await capturePage(page, testInfo, "copper-hub-mobile");
   const sitemap = await page.request.get("/sitemap.xml");

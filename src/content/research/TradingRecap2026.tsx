@@ -1,52 +1,65 @@
 import Image from "next/image";
 import Link from "next/link";
+import { RecapReveal } from "@/components/RecapReveal";
 import "./trading-recap-2026.css";
 
 export const tradingRecapPoints = [
-  "The account screenshots show Nasdaq and gold as the leading displayed contributions, though two screens show different amounts.",
-  "Brent was a losing position in the supplied history, with financing costs adding materially to the loss.",
-  "Profit factor and total profit answer different questions; neither alone measures risk or predicts future outcomes.",
-  "The figures are historical and unaudited. The reporting period, full statement and cost treatment remain unreconciled."
+  "Nasdaq was the account's leading contributor, followed by gold, despite gold being our initial focus.",
+  "Brent was a losing market for the account, with financing costs adding materially to the loss.",
+  "The 24 December report shows about $60,036 after swap and displayed commission, before any other applicable costs.",
+  "Profit factor and absolute profit answer different questions; neither alone measures risk or predicts future outcomes."
 ] as const;
 
 export const tradingRecapSources = [
   { label: "CME Group: Proper position size", href: "https://www.cmegroup.com/education/courses/trade-and-risk-management/proper-position-size" },
   { label: "CME Group: Brent crude product overview", href: "https://www.cmegroup.com/education/courses/introduction-to-energy/introduction-to-crude-oil/brent-crude-product-overview" },
-  { label: "SEC Investor.gov: Understanding performance claims", href: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-47" }
+  { label: "SEC Investor.gov: Understanding performance claims", href: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-47" },
+  { label: "Bank Negara Malaysia: Exchange rates", href: "https://data.bnm.gov.my/dashboards/exchange-rates" }
 ] as const;
 
 const contributions = [
-  { name: "NAS100", value: 21233.19 },
-  { name: "Gold", value: 19360.65 },
+  { name: "NAS100", value: 21362.98 },
+  { name: "Gold", value: 20074.87 },
   { name: "S&P 500", value: 9967.40 },
   { name: "Bitcoin", value: 7979.54 },
-  { name: "Silver", value: 3902.35 },
-  { name: "NVIDIA", value: 1379.70 },
-  { name: "EUR/USD", value: 1248.97 },
-  { name: "HG Mar 27", value: 1205.34 },
-  { name: "Brent", value: -4168.59 }
+  { name: "Silver", value: 3912.45 }
 ] as const;
 
 const factors = [
   { name: "HG Mar 27", value: 50.12 }, { name: "Bitcoin", value: 50.12 },
-  { name: "S&P 500", value: 39.72 }, { name: "NAS100", value: 10.64 },
+  { name: "S&P 500", value: 39.72 }, { name: "NAS100", value: 10.70 },
   { name: "NVIDIA", value: 9.20 }, { name: "#SPCX", value: 9.09 },
-  { name: "Silver", value: 2.78 }, { name: "Gold", value: 1.50 },
+  { name: "Silver", value: 2.78 }, { name: "Gold", value: 1.52 },
   { name: "EUR/USD", value: 1.30 }, { name: "HG Dec 26", value: 0.99 },
   { name: "Brent", value: 0.79 }, { name: "USD/JPY", value: 0.64 }
 ] as const;
+
+const marketMarks: Record<string, { label: string; tone: string }> = {
+  "NAS100": { label: "100", tone: "nasdaq" },
+  "S&P 500": { label: "500", tone: "sp500" },
+  "Bitcoin": { label: "\u20bf", tone: "bitcoin" },
+  "Gold": { label: "Au", tone: "gold" },
+  "Silver": { label: "Ag", tone: "silver" },
+  "HG Mar 27": { label: "Cu", tone: "copper" },
+  "HG Dec 26": { label: "Cu", tone: "copper" },
+  "NVIDIA": { label: "NV", tone: "nvidia" },
+  "#SPCX": { label: "SX", tone: "equity" },
+  "EUR/USD": { label: "EU", tone: "currency" },
+  "USD/JPY": { label: "JP", tone: "currency" },
+  "Brent": { label: "B", tone: "brent" }
+};
 
 function BarChart({ title, subtitle, data, max, dollars, note }: {
   title: string; subtitle: string; data: readonly { name: string; value: number }[];
   max: number; dollars?: boolean; note: string;
 }) {
-  return <figure className="recap-chart">
-    <div className="recap-chart__head"><span>ACCOUNT SNAPSHOT / UNRECONCILED</span><h3>{title}</h3><p>{subtitle}</p></div>
+  return <RecapReveal kind="chart"><figure className="recap-chart">
+    <div className="recap-chart__head"><span>ONE ACCOUNT / 24 DECEMBER 2026</span><h3>{title}</h3><p>{subtitle}</p></div>
     <div className="recap-chart__rows">{data.map((item) => <div className="recap-chart__row" key={item.name}>
-      <span>{item.name}</span><div className="recap-chart__track" aria-hidden="true"><div className={item.value < 0 ? "recap-chart__bar recap-chart__bar--loss" : "recap-chart__bar"} style={{ width: `${Math.abs(item.value) / max * 100}%` }} /></div>
+      <span className="recap-chart__label"><span className={`recap-market-mark recap-market-mark--${marketMarks[item.name].tone}`} aria-hidden="true">{marketMarks[item.name].label}</span><span>{item.name}</span></span><div className="recap-chart__track" aria-hidden="true"><div className={item.value < 0 ? "recap-chart__bar recap-chart__bar--loss" : "recap-chart__bar"} style={{ width: `${Math.abs(item.value) / max * 100}%` }} /></div>
       <strong>{dollars ? `${item.value < 0 ? "−" : "+"}$${Math.abs(item.value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : item.value.toFixed(2)}</strong>
     </div>)}</div><figcaption>{note}</figcaption>
-  </figure>;
+  </figure></RecapReveal>;
 }
 
 export function TradingRecapCover({ articleCover = true }: { articleCover?: boolean }) {
@@ -56,60 +69,69 @@ export function TradingRecapCover({ articleCover = true }: { articleCover?: bool
 export function TradingRecap2026() {
   return <div className="recap-body">
       <p className="recap-intro">The most useful part of a trading record is not the largest number in it. It is understanding how a view became a position, how that position was managed and whether the outcome justified the risk and costs taken along the way.</p>
-      <p>Our 2026 review centres on one Aeora-associated trading account. Nasdaq emerged as the leading contributor in the supplied platform snapshot, even though gold had been expected to lead. Brent, one of our most closely watched markets, was a disappointment. The lesson is less about predicting every move than about how conviction translates into exposure and execution.</p>
-      <div className="recap-note"><strong>About the figures.</strong> This review is based on management&apos;s account and supplied MT5 screenshots. The intended reporting period is 2026 YTD through 22 December; the filters, complete deal history and account-wide total have not been reconciled. Figures are unaudited, specific to one account and do not represent company-wide results. See the chart notes for differences between screenshots.</div>
+      <p>Our 2026 review centres on one Aeora-associated outright trading account. Gold was the market we expected to lead. Nasdaq ended up contributing more. Brent, meanwhile, was one of our strongest research convictions but a losing market for the account.</p>
+      <p>That contrast captures the year better than any single figure. A good idea still has to survive its entry, position size, financing costs and the path the market takes along the way.</p>
+      <div className="recap-note"><strong>About this review.</strong> This review covers one Aeora outright trading account involving company funds and capital from investors and funders. It reflects 2026 trading activity through 24 December. Results are unaudited and specific to this account; past performance does not guarantee future results.</div>
 
       <section><p className="section-kicker">01 / THE PROCESS</p><h2>From a market view to a position</h2>
         <p>Our work begins with research: what is changing, what the market expects and where the balance of risk may be asymmetric. But the thesis is only the starting point. Timing, position size, financing and the ability to adjust exposure determine how an idea is experienced in an account.</p>
-        <div className="recap-process"><span>01 <strong>Research</strong></span><span>02 <strong>Accumulate</strong></span><span>03 <strong>Manage</strong></span><span>04 <strong>Distribute</strong></span><span>05 <strong>Realise</strong></span><span>06 <strong>Review</strong></span></div>
+        <RecapReveal kind="process"><div className="recap-process"><span>01 <strong>Research</strong></span><span>02 <strong>Accumulate</strong></span><span>03 <strong>Manage</strong></span><span>04 <strong>Distribute</strong></span><span>05 <strong>Realise</strong></span><span>06 <strong>Review</strong></span></div></RecapReveal>
         <p>These are directional trades rather than a claim that every position was market making. Markets can move against a view for extended periods. A price eventually reaching a target does not by itself show that the account held the right size, could withstand the path or exited profitably.</p>
       </section>
 
       <section><p className="section-kicker">02 / INDEX POSITIONING</p><h2>Nasdaq: the hardest part was not the thesis</h2>
-        <p>Our working view was that an extended technology rally could become vulnerable to a valuation and positioning reset. That did not mean assuming a permanent bear market. The opportunity was a potential repricing within a market capable of rallying further and for longer than expected.</p>
-        <p>Shorting an index requires particular care because the size of an adverse move and the time spent waiting can be as important as eventual direction. Management recalls building exposure selectively and managing positions in stages. The complete deal history is still needed to establish exact entries, exits, holding periods and hedges.</p>
-        <p>We applied a related view to the S&amp;P 500. Its composition differs from the Nasdaq 100, but the exposures can be correlated. A second index position may reinforce the same portfolio risk rather than diversify it. We should assess both positions together, not simply compare their eventual profits.</p>
-        <blockquote>Conviction can explain why we look at a trade. It cannot, on its own, tell us how much risk to carry.</blockquote>
+        <p>Our working view was that an extended technology rally could become vulnerable to a valuation and positioning reset. We were looking for a <strong>correction of roughly 10–15%</strong>, not assuming the start of a permanent bear market. An index can keep rising long after a bearish thesis starts to look convincing.</p>
+        <p>Shorting an index requires particular care because the size of an adverse move and the time spent waiting can be as important as eventual direction. We built exposure selectively and managed positions in stages, looking for a meaningful correction rather than trying to call the exact top.</p>
+        <p>We applied a related view to the S&amp;P 500 with a more conservative allocation. Its composition differs from the Nasdaq 100, but the exposures can be correlated. A second index position may reinforce the same portfolio risk rather than diversify it, so we considered both positions together rather than simply comparing their eventual profits.</p>
+        <RecapReveal kind="quote"><blockquote>Conviction can explain why we look at a trade. It cannot, on its own, tell us how much risk to carry.</blockquote></RecapReveal>
       </section>
 
       <section><p className="section-kicker">03 / PRECIOUS METALS</p><h2>Gold: a strong view, a more difficult path</h2>
         <p>Gold was one of our strongest fundamental focuses and the market we initially expected to lead. Rate expectations, real yields, the US dollar and demand for defensive assets all formed part of the broader context. None works as a fixed rule, and sharp countertrend moves can test a position before the thesis has played out.</p>
-        <p>The supplied screenshots suggest substantial realised activity, but the two gold totals do not match. Before treating an entry, price level or outcome as definitive, we need the broker instrument series and full position history. A CFD quote is not automatically identical to a spot or exchange futures price.</p>
+        <p>We looked for opportunities to build bearish exposure during recoveries. The $4,500–$4,700 area was one zone in our working thesis, with $3,950 or lower as a downside reference. These were research levels, not a claim that every position was opened or closed at those prices. Gold can reverse quickly, so the size of each position mattered as much as the direction.</p>
         <p>Silver expressed a related precious-metals idea with its own volatility and industrial-demand exposure. Correlation does not make the two instruments identical, and it does not make simultaneous exposures independent diversification. Size and combined risk matter.</p>
       </section>
 
       <section><p className="section-kicker">04 / BITCOIN</p><h2>Waiting for the next opportunity</h2>
-        <p>Management recalls two distinct periods of bearish Bitcoin positioning. The screenshots show selected BTCUSD sell positions and a reported contribution, but do not establish the full timing, the duration of accumulation or every proposed historical price in our working notes.</p>
+        <p>We identified two periods of bearish Bitcoin positioning: an early-year opportunity and another extended positioning window later in the year. Around the second opportunity, our working view focused on the <strong>$80,000 area</strong> and the possibility of a move <strong>below $60,000</strong>. Rather than maintain the same exposure continuously, we waited for conditions where the potential move justified taking risk again. Those levels describe the thesis, not a record of specific executions.</p>
         <p>Crypto trades around the clock and can move quickly when liquidity changes. Leverage adds another layer of risk. It would be tempting to explain every sharp move as a liquidation event, but that requires supporting data rather than hindsight. For 2027, any downside level should be framed as a conditional scenario, not a promised outcome.</p>
       </section>
 
       <section><p className="section-kicker">05 / THE LOSS</p><h2>Brent: where conviction met execution</h2>
         <p>Brent was a significant research focus and a disappointing trading result. A view on oil can be shaped by supply decisions, inventories, geopolitical developments and the market&apos;s changing risk premium. Even a plausible fundamental argument can struggle against the path of price, the timing of entries and financing costs.</p>
-        <p>The supplied Brent history screen shows trading profit of <strong>−$2,467.20</strong>, swap of <strong>−$1,701.39</strong> and a displayed balance of <strong>−$4,168.59</strong>, with zero commission shown. That screenshot is not a complete independent reconciliation, and other charges may apply. It does, however, make financing an important part of the review.</p>
+        <p>An earlier 22 December instrument summary showed a trading loss of <strong>$2,467.20</strong> before swap. A further <strong>$1,701.39</strong> in swap brought that result to <strong>−$4,168.59</strong>; displayed commission was zero, though other costs may apply. Financing was an important part of the outcome, not an afterthought. The later 24 December report also shows Brent as a losing market.</p>
         <p>A loss does not prove a thesis was wrong, just as a profit does not prove a thesis was right. We need to examine the original decision, the exposure carried and the information available at the time rather than explaining every reversal after the fact.</p>
       </section>
 
       <section><p className="section-kicker">06 / ACCOUNT SNAPSHOT</p><h2>Where the reported contributions came from</h2>
-        <p>The selected figures below reproduce amounts visible in the supplied MT5 screenshots. They are not a complete account ranking: the filter and full history are not established, and the amounts for some smaller symbols are missing. The bars show the magnitude of the displayed values, not risk or return.</p>
-        <BarChart title="Selected reported contributions" subtitle="USD / positive and negative figures use the same magnitude scale" data={contributions} max={21233.19} dollars note="Source: user-supplied MT5 screenshots. The symbol chart reports NAS100 $21,233.19 and gold $19,360.65; separate history screenshots show $21,222.52 and $19,331.17 after displayed swap. The cause and whether filters match remain unknown. HG Dec 26, USD/JPY and other amounts are not quantified here; other costs may apply." />
-        <p>The other reported positions included NVIDIA, currencies and high-grade copper. Copper should not be presented as just the profitable March contract: the December contract also appears in the screenshot with a loss, and the combined amount requires the complete statement. For individual equities, execution dates and corporate-action adjustments need their own checks.</p>
+        <p>Nasdaq, gold and the S&amp;P 500 led the markets shown below, while Bitcoin and silver also made meaningful contributions. The bars show the size of each reported result, not the risk taken to achieve it.</p>
+        <BarChart title="Five leading market contributions" subtitle="USD / figures displayed in the 24 December report" data={contributions} max={21362.98} dollars note="Source: Internal MT5 summary report, 24 December 2026. Selected markets; other costs may apply." />
+        <p>Our trading also included NVIDIA, currencies and high-grade copper. In NVIDIA, the focus was on valuation, defining where the idea would be challenged and taking profits as the market moved. Copper remained a smaller area of activity and a research priority for 2027. The March contract contributed positively, while the December contract recorded a small loss.</p>
       </section>
 
       <section><p className="section-kicker">07 / TRADE ECONOMICS</p><h2>Profit factor and profit are different measures</h2>
         <p>Profit factor is gross trading profits divided by the absolute value of gross trading losses, using a defined period and method. It is not win rate, return on capital, drawdown, a Sharpe ratio or a measure of how safely a strategy can be scaled.</p>
-        <BarChart title="Profit factor shown by MT5" subtitle="Displayed values / gross gains, losses and sample counts not independently recalculated" data={factors} max={50.12} note="Source: user-supplied MT5 profit-factor screenshot. Both HG Mar 27 and Bitcoin display 50.12; the underlying calculation and sample sizes have not been verified. A high value can be affected by a small loss denominator or limited observations." />
+        <BarChart title="Profit factor by market" subtitle="24 December report / a different perspective from absolute profit" data={factors} max={50.12} note="Source: Internal MT5 summary report, 24 December 2026." />
         <p>A market can generate a high profit factor on relatively little absolute profit; a larger contribution can come with a lower ratio. Neither observation proves that trading less caused a better outcome. The next step is to compare the figures with trade counts, costs and risk rather than treating the ratio as a verdict.</p>
       </section>
 
-      <section><p className="section-kicker">08 / THE ACCOUNT</p><h2>What the reported total does and does not say</h2>
-        <p>The management brief reports <strong>$64,409.62</strong> of trading profit before swap, <strong>−$2,643.48</strong> in swap and <strong>$61,766.14</strong> after that stated swap, before any other applicable costs. Those account-wide totals are supplied figures, not independently verified from a complete statement. The source screenshots provided so far do not reconcile the full account total.</p>
-        <p>Deposits and withdrawals are capital flows, not trading P&amp;L. A balance by itself is not a basis for calculating return on investment, and withdrawals are not necessarily distributions of profit. We have not calculated an ROI, annualised return or maximum drawdown.</p>
+      <section><p className="section-kicker">08 / THE ACCOUNT</p><h2>Summary</h2>
+        <p>The 24 December report shows <strong>$133,656.14</strong> in gross trading profits (approximately <strong>RM554,873</strong>) and <strong>$70,968.87</strong> in gross trading losses (approximately <strong>RM294,627</strong>). Together, these produced <strong>$62,687.27</strong> in trading profit before swap (approximately <strong>RM260,246</strong>).</p>
+        <p>After <strong>$2,651.49</strong> in swap charges (approximately <strong>RM11,008</strong>) and zero displayed commission, the result was approximately <strong>$60,035.78</strong> (approximately <strong>RM249,239</strong>), before any other applicable costs. The platform rounds this to <strong>$60.04k</strong>.</p>
+        <p className="recap-fx-note">MYR amounts are illustrative conversions using <a href="https://data.bnm.gov.my/dashboards/exchange-rates" target="_blank" rel="noreferrer">Bank Negara Malaysia&apos;s 24 December 2026, 12:00 middle rate</a> of USD1 = RM4.1515. They do not represent actual conversions or the sum of individual trade-date MYR values.</p>
+        <p>This is historical trading P&amp;L, not an account return. It does not show the full effect of open positions or the account-level risks taken to achieve it.</p>
       </section>
 
       <section><p className="section-kicker">09 / WHAT COMES NEXT</p><h2>What we will carry into 2027</h2>
-        <p>Research produces a thesis. Position sizing determines the exposure. Execution translates the thesis into an outcome. Review tests whether the original process was sound and whether it can be improved. That includes paying attention to losses, not just attractive screenshots.</p>
+        <p>Research produces a thesis. Position sizing determines the exposure. Execution translates the thesis into an outcome. Review tests whether the original process was sound and whether it can be improved. The Brent loss makes that review as important as the winning trades.</p>
         <p>Our research priorities include US equity indices, precious metals, copper, Bitcoin, energy and selective FX opportunities. We will focus on measuring correlated exposure, financing and the decisions around entry and exit. These are areas to monitor, not a promise of returns.</p>
         <p>For further analysis and discussion of market structure and trading processes, explore <Link href="/research">Aeora Research</Link>.</p>
+      </section>
+      <section className="recap-collaboration" aria-label="Research collaboration">
+        <p className="section-kicker">WORK WITH AEORA</p>
+        <h2>Explore opportunities together</h2>
+        <p>Interested in research collaboration or exploring opportunities with Aeora in 2027? Connect with our team to start a conversation.</p>
+        <Link href="/#connect">Connect with Aeora <span aria-hidden="true">→</span></Link>
       </section>
       <p className="recap-disclosure">For educational purposes only, not investment advice or an invitation to invest. Trading can result in substantial losses. The figures presented are unaudited, based on supplied material and period-specific; past performance does not guarantee future results.</p>
     </div>;

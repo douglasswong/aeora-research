@@ -7,20 +7,56 @@
 .recap-process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 30px 0; border-top: 1px solid #cbd5d1; border-left: 1px solid #cbd5d1; }
 .recap-process span { padding: 17px; border-right: 1px solid #cbd5d1; border-bottom: 1px solid #cbd5d1; color: #087a5b; font-size: 11px; }
 .recap-process strong { display: block; margin-top: 6px; color: #182622; font-size: 14px; }
-.recap-body blockquote { margin: 34px 0; padding: 8px 0 8px 23px; border-left: 3px solid #31edae; color: #18372d; font-size: 22px; line-height: 1.45; }
+.recap-body blockquote { position: relative; overflow: hidden; margin: 34px 0; padding: 22px 24px; border-left: 3px solid #31edae; color: #18372d; background-color: #eff7f3; background-image: linear-gradient(90deg, #e0eee7 1px, transparent 1px); background-size: 56px 100%; font-size: 22px; line-height: 1.45; }
+.recap-body blockquote::after { position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #21be8c; content: ""; transform: scaleX(0); transform-origin: left; }
+.recap-reveal--process.is-visible .recap-process > span { animation: recap-step 850ms ease-out both; }
+.recap-reveal--process.is-visible .recap-process > span:nth-child(2) { animation-delay: 120ms; }
+.recap-reveal--process.is-visible .recap-process > span:nth-child(3) { animation-delay: 240ms; }
+.recap-reveal--process.is-visible .recap-process > span:nth-child(4) { animation-delay: 360ms; }
+.recap-reveal--process.is-visible .recap-process > span:nth-child(5) { animation-delay: 480ms; }
+.recap-reveal--process.is-visible .recap-process > span:nth-child(6) { animation-delay: 600ms; }
+.recap-reveal--quote.is-visible blockquote::after { animation: recap-line 900ms ease-out both; }
+.recap-reveal--chart.is-visible .recap-chart__bar { animation: recap-bar 850ms cubic-bezier(.22,.7,.2,1) both; transform-origin: left; }
+@keyframes recap-step { 0%, 100% { background-color: transparent; box-shadow: inset 0 -2px transparent; } 45% { background-color: #dff6ec; box-shadow: inset 0 -2px #20bd8c; } }
+@keyframes recap-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes recap-bar { from { transform: scaleX(.12); } to { transform: scaleX(1); } }
 .recap-chart { margin: 36px 0 44px; border: 1px solid #cbd5d1; background: #fff; }
 .recap-chart__head { padding: 24px 26px 20px; border-bottom: 1px solid #d9e2de; }
 .recap-chart__head > span { color: #087a5b; font-size: 10px; font-weight: 700; }
 .research-article__body .recap-chart__head h3 { margin: 8px 0; font-size: 21px; line-height: 1.25; }
 .research-article__body .recap-chart__head p { margin: 0; color: #53625d; font-size: 13px; line-height: 1.5; }
 .recap-chart__rows { padding: 16px 26px; }
-.recap-chart__row { display: grid; grid-template-columns: 90px minmax(0,1fr) 100px; align-items: center; gap: 12px; padding: 7px 0; font-size: 12px; line-height: 1.3; }
+.recap-chart__row { display: grid; grid-template-columns: 118px minmax(0,1fr) 100px; align-items: center; gap: 12px; padding: 7px 0; font-size: 12px; line-height: 1.3; }
+.recap-chart__label { display: inline-flex; align-items: center; gap: 7px; min-width: 0; white-space: nowrap; }
+.recap-market-mark { display: inline-flex; flex: 0 0 20px; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 50%; font-family: Arial, sans-serif; font-size: 9px; font-weight: 700; line-height: 1; color: white; background: #607c75; }
+.recap-market-mark--nasdaq { background: #006f98; font-size: 8px; }
+.recap-market-mark--sp500 { background: #b20a2b; font-size: 8px; }
+.recap-market-mark--bitcoin { background: #f7931a; color: #251401; font-size: 15px; }
+.recap-market-mark--gold { background: #d5a31e; color: #281d00; }
+.recap-market-mark--silver { background: #a5afb3; color: #1e3031; }
+.recap-market-mark--copper { background: #824220; }
+.recap-market-mark--nvidia { background: #8cc733; color: #142100; }
+.recap-market-mark--equity { background: #5f536c; }
+.recap-market-mark--currency { background: #396a9a; }
+.recap-market-mark--brent { background: #343b3d; }
 .recap-chart__row > strong { text-align: right; white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
 .recap-chart__track { height: 12px; background: #ebf0ee; }
 .recap-chart__bar { min-width: 2px; height: 100%; background: #31d9a1; }
 .recap-chart__bar--loss { background: #c96f68; }
 .recap-chart figcaption { padding: 16px 26px; border-top: 1px solid #d9e2de; color: #53625d; font-size: 12px; line-height: 1.6; }
+.research-article__body .recap-fx-note { padding-left: 14px; border-left: 2px solid #20bd8c; color: #53625d; font-size: 13px; line-height: 1.65; }
+.recap-fx-note a { color: #087a5b; text-decoration: underline; text-underline-offset: 3px; }
+.recap-collaboration { padding: 25px 0; border-top: 1px solid #cbd5d1; border-bottom: 1px solid #cbd5d1; }
+.recap-collaboration > a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 17px; background: #31edae; color: #102c24; font-size: 13px; font-weight: 700; text-decoration: none; }
+.recap-collaboration > a:hover { background: #23d99d; }
+.recap-collaboration > a:focus-visible { outline: 3px solid #102c24; outline-offset: 3px; }
 .research-article__body .recap-disclosure { margin-top: 45px; color: #53625d; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) {
+  .recap-reveal--process.is-visible .recap-process > span,
+  .recap-reveal--quote.is-visible blockquote::after,
+  .recap-reveal--chart.is-visible .recap-chart__bar { animation: none; }
+  .recap-body blockquote::after { transform: scaleX(1); }
+}
 @media (max-width: 600px) {
   .site-shell:has(.recap-body) .research-article__header h1 { font-size: 32px; }
   .research-article__body .recap-intro { font-size: 19px; }
@@ -28,7 +64,7 @@
   .recap-process strong { font-size: 12px; overflow-wrap: anywhere; }
   .recap-chart__head, .recap-chart figcaption { padding: 18px; }
   .recap-chart__rows { padding: 12px 16px; }
-  .recap-chart__row { grid-template-columns: 72px minmax(0,1fr) 92px; gap: 7px; font-size: 11px; }
+  .recap-chart__row { grid-template-columns: 103px minmax(0,1fr) 92px; gap: 7px; font-size: 11px; }
   .recap-chart__row > strong { font-size: 11px; }
 }
 @media (max-width: 360px) {

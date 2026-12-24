@@ -102,7 +102,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ).map(
     (article) => ({
       url: `${SITE_URL}/research/${article.slug}`,
-      lastModified: new Date(article.publishedAt),
+      lastModified: new Date(article.modifiedAt ?? article.publishedAt),
       changeFrequency: "monthly",
       priority: article.contentType === "guide" ? 0.76 : 0.85
     })
