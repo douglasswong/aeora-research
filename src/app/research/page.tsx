@@ -11,6 +11,7 @@ import { GoldSilverRelativeValueCover } from "@/components/GoldSilverRelativeVal
 import { AiMarketResetCover } from "@/components/AiMarketResetCover";
 import { MultiAssetCover } from "@/content/research/MultiAssetOutlook";
 import { CopperCover } from "@/content/research/CopperOutlook";
+import { TradingRecapCover } from "@/content/research/TradingRecap2026";
 import { MarketsRallyCover } from "@/components/MarketsRallyCover";
 import { NfpGoldLiquidityShockCover } from "@/components/NfpGoldLiquidityShockCover";
 import { ResearchCover } from "@/components/ResearchCover";
@@ -94,7 +95,9 @@ export default function ResearchPage() {
                 <strong>Read the note</strong>
               </div>
             </div>
-            {latestArticle.slug === "why-tanker-freight-matters-for-oil-prices" ? (
+            {latestArticle.slug === "aeora-2026-prop-desk-trading-recap" ? (
+              <TradingRecapCover articleCover={false} />
+            ) : latestArticle.slug === "why-tanker-freight-matters-for-oil-prices" ? (
               <TankerFreightCover articleCover={false} />
             ) : latestArticle.slug === "high-grade-copper-march-2027-outlook" ? (
               <CopperCover articleCover={false} />

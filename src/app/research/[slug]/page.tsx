@@ -18,6 +18,7 @@ import { GoldSilverRelativeValueCover } from "@/components/GoldSilverRelativeVal
 import { AiMarketResetCover } from "@/components/AiMarketResetCover";
 import { MultiAssetOutlook, multiAssetPoints, multiAssetSources, MultiAssetCover } from "@/content/research/MultiAssetOutlook";
 import { CopperOutlook, copperPoints, copperSources, CopperCover } from "@/content/research/CopperOutlook";
+import { TradingRecap2026, tradingRecapPoints, tradingRecapSources, TradingRecapCover } from "@/content/research/TradingRecap2026";
 import { NfpGoldLiquidityShockCover } from "@/components/NfpGoldLiquidityShockCover";
 import { TankerFreightCover } from "@/components/TankerFreightCover";
 import {
@@ -169,6 +170,7 @@ export default async function ResearchArticlePage({
     article.slug === "ai-bubble-or-market-reset-us-equity-selloff";
   const isMultiAssetOutlook = article.slug === "gold-silver-brent-palm-oil-outlook-2027";
   const isCopperOutlook = article.slug === "high-grade-copper-march-2027-outlook";
+  const isTradingRecap = article.slug === "aeora-2026-prop-desk-trading-recap";
   const isGulfOilRiskPremiumArticle =
     article.slug === "why-oil-still-prices-risk-after-gulf-exports-recover";
   const isSawitEcoThermArticle =
@@ -181,6 +183,8 @@ export default async function ResearchArticlePage({
     article.slug === "why-gold-dropped-after-nfp-xauusd-liquidity-shock";
   const keyPoints = authorityResource
     ? authorityResource.keyPoints
+    : isTradingRecap
+    ? tradingRecapPoints
     : isCopperOutlook
     ? copperPoints
     : isMultiAssetOutlook
@@ -208,6 +212,8 @@ export default async function ResearchArticlePage({
       : cmeSingleStockFuturesKeyPoints;
   const sources = authorityResource
     ? authorityResource.sources
+    : isTradingRecap
+    ? tradingRecapSources
     : isCopperOutlook
     ? copperSources
     : isMultiAssetOutlook
@@ -235,6 +241,8 @@ export default async function ResearchArticlePage({
       : cmeSingleStockFuturesSources;
   const content = authorityResource ? (
     <MalaysiaTradingAuthorityArticle resource={authorityResource} />
+  ) : isTradingRecap ? (
+    <TradingRecap2026 />
   ) : isCopperOutlook ? (
     <CopperOutlook />
   ) : isMultiAssetOutlook ? (
@@ -268,6 +276,8 @@ export default async function ResearchArticlePage({
       category={article.category}
       title={article.shortTitle}
     />
+  ) : isTradingRecap ? (
+    <TradingRecapCover />
   ) : isCopperOutlook ? (
     <CopperCover />
   ) : isMultiAssetOutlook ? (
