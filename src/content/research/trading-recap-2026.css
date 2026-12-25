@@ -55,6 +55,30 @@
 .recap-risk__streaks dt { color: #53625d; font-size: 12px; }
 .recap-risk__streaks dd { margin: 7px 0 0; color: #087a5b; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .recap-risk__streaks > div + div dd { color: #a23d37; }
+.recap-market-chart { margin: 36px 0 44px; border: 1px solid #cbd5d1; background: #fff; }
+.recap-market-chart__header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px; }
+.recap-market-chart__header > div > span { color: #087a5b; font-size: 10px; font-weight: 700; }
+.research-article__body .recap-market-chart__header h3 { margin: 5px 0 0; font-size: 20px; line-height: 1.25; }
+.recap-market-chart__header button { display: inline-flex; align-items: center; gap: 6px; padding: 8px; border: 0; color: #087a5b; background: transparent; font-size: 12px; font-weight: 600; cursor: pointer; }
+.recap-market-chart__image { display: block; width: 100%; padding: 0; border: 0; background: #0c131d; cursor: zoom-in; }
+.recap-market-chart__image img { display: block; width: 100%; height: auto; }
+.recap-market-chart figcaption { padding: 19px 24px; }
+.recap-market-chart__legend { display: flex; flex-wrap: wrap; gap: 10px 20px; color: #253a33; font-size: 12px; line-height: 1.5; }
+.recap-market-chart__legend > span { display: inline-flex; align-items: flex-start; gap: 7px; }
+.recap-market-chart__swatch { flex: 0 0 10px; width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; }
+.recap-market-chart__swatch--short { background: #c83838; }
+.recap-market-chart__swatch--green { background: #008e69; }
+.research-article__body .recap-market-chart figcaption p { margin: 12px 0 0; color: #53625d; font-size: 12px; line-height: 1.6; }
+.recap-chart-dialog { width: min(1200px, 94vw); max-width: none; max-height: 90vh; padding: 0; border: 0; background: #101a1a; color: #fff; }
+.recap-chart-dialog::backdrop { background: rgba(0, 0, 0, .8); }
+.recap-chart-dialog__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px 10px 20px; }
+.recap-chart-dialog__bar strong { font-size: 14px; }
+.recap-chart-dialog__bar > div { display: flex; gap: 6px; }
+.recap-chart-dialog__bar button { width: 40px; height: 40px; padding: 0; border: 1px solid #52625d; color: #fff; background: transparent; font-size: 25px; line-height: 1; cursor: pointer; }
+.recap-market-chart button:focus-visible, .recap-chart-dialog button:focus-visible { outline: 3px solid #31edae; outline-offset: 2px; }
+.recap-chart-dialog__body { max-height: calc(90vh - 60px); overflow: auto; }
+.recap-chart-dialog__image { display: block; width: 100%; height: auto; max-width: none; }
+.recap-chart-dialog__image.is-zoomed { width: 1672px; }
 .recap-summary { margin: 32px 0; border: 1px solid #cbd5d1; background: #fff; color: #152621; }
 .recap-summary__header { display: grid; gap: 6px; padding: 23px 26px; border-bottom: 1px solid #d9e2de; }
 .recap-summary__header > span { color: #087a5b; font-size: 10px; font-weight: 700; }
@@ -109,6 +133,8 @@
   .recap-risk__meters { padding: 20px 18px; }
   .recap-risk__streaks > div { padding: 18px; }
   .recap-risk__streaks dd { font-size: 17px; }
+  .recap-market-chart__header, .recap-market-chart figcaption { padding: 16px; }
+  .recap-market-chart__legend { display: grid; gap: 8px; }
   .recap-chart__row { grid-template-columns: 103px minmax(0,1fr) 92px; gap: 7px; font-size: 11px; }
   .recap-chart__row > strong { font-size: 11px; }
   .recap-summary__header, .recap-summary figcaption { padding: 18px; }

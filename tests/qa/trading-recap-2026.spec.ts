@@ -19,6 +19,7 @@ for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "
     await expect(page.locator(".research-article__header h1")).toHaveText("2026 Outright Trading Recap");
     await expect(page.locator(".recap-chart__row")).toHaveCount(23);
     await expect(page.locator(".recap-market-mark")).toHaveCount(23);
+    await expect(page.locator(".recap-market-chart")).toHaveCount(5);
     await expect(page.locator(".recap-risk")).toContainText("57.84%");
     await expect(page.locator(".recap-risk")).toContainText("17.96%");
     await expect(page.locator(".recap-risk")).toContainText("−$12,110.27");
@@ -52,6 +53,29 @@ test("research hub features the recap and its cover", async ({ page }) => {
   const sitemap = await page.request.get("/sitemap.xml");
   expect(await sitemap.text()).toContain(path);
 });
+
+for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "mobile", width: 390, height: 844 }]) {
+  test(`market charts open, zoom and close on ${viewport.name}`, async ({ page }) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await openPage(page, path);
+    for (const market of ["NAS100", "Gold", "Silver", "Bitcoin", "Brent"]) {
+      await page.getByRole("button", { name: `View ${market} chart in detail` }).click();
+      const dialog = page.getByRole("dialog", { name: `${market} chart viewer` });
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole("button", { name: "Close chart" })).toBeFocused();
+      await expect.poll(() => dialog.locator("img").evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(1672);
+      const blocked = await dialog.locator("img").evaluate(img => !img.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true })));
+      expect(blocked).toBe(true);
+      await dialog.getByRole("button", { name: "Zoom in on chart" }).click();
+      await expect(dialog.locator("img")).toHaveClass(/is-zoomed/);
+      await dialog.getByRole("button", { name: "Fit chart to screen" }).click();
+      await expect(dialog.locator("img")).not.toHaveClass(/is-zoomed/);
+      await page.keyboard.press("Escape");
+      await expect(dialog).not.toBeVisible();
+    }
+    await expectNoHorizontalOverflow(page);
+  });
+}
 
 test("new snapshots are linked and distinguished from the 24 December figures", async ({ page }) => {
   await openPage(page, path);

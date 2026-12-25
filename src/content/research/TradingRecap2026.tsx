@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RecapReveal } from "@/components/RecapReveal";
 import { TradingPnlSummary } from "@/components/TradingPnlSummary";
+import { RecapMarketChart } from "@/components/RecapMarketChart";
 import "./trading-recap-2026.css";
 
 export const tradingRecapPoints = [
@@ -104,23 +105,28 @@ export function TradingRecap2026() {
         <p>Shorting an index requires particular care because the size of an adverse move and the time spent waiting can be as important as eventual direction. We built exposure selectively and managed positions in stages, looking for a meaningful correction rather than trying to call the exact top.</p>
         <p>We applied a related view to the S&amp;P 500 with a more conservative allocation. Its composition differs from the Nasdaq 100, but the exposures can be correlated. A second index position may reinforce the same portfolio risk rather than diversify it, so we considered both positions together rather than simply comparing their eventual profits.</p>
         <RecapReveal kind="quote"><blockquote>Conviction can explain why we look at a trade. It cannot, on its own, tell us how much risk to carry.</blockquote></RecapReveal>
+        <RecapMarketChart market="NAS100" file="nas100" feed="Pepperstone" />
       </section>
 
       <section><p className="section-kicker">03 / PRECIOUS METALS</p><h2>Gold: a strong view, a more difficult path</h2>
         <p>Gold was one of our strongest fundamental focuses and the market we initially expected to lead. Rate expectations, real yields, the US dollar and demand for defensive assets all formed part of the broader context. None works as a fixed rule, and sharp countertrend moves can test a position before the thesis has played out.</p>
         <p>We looked for opportunities to build bearish exposure during recoveries. The $4,500–$4,700 area was one zone in our working thesis, with $3,950 or lower as a downside reference. These were research levels, not a claim that every position was opened or closed at those prices. Gold can reverse quickly, so the size of each position mattered as much as the direction.</p>
         <p>Silver expressed a related precious-metals idea with its own volatility and industrial-demand exposure. Correlation does not make the two instruments identical, and it does not make simultaneous exposures independent diversification. Size and combined risk matter.</p>
+        <RecapMarketChart market="Gold" file="gold" feed="Pepperstone" />
+        <RecapMarketChart market="Silver" file="silver" feed="OANDA" height={863} />
       </section>
 
       <section><p className="section-kicker">04 / BITCOIN</p><h2>Waiting for the next opportunity</h2>
         <p>We identified two periods of bearish Bitcoin positioning: an early-year opportunity and another extended positioning window later in the year. Around the second opportunity, our working view focused on the <strong>$80,000 area</strong> and the possibility of a move <strong>below $60,000</strong>. Rather than maintain the same exposure continuously, we waited for conditions where the potential move justified taking risk again. Those levels describe the thesis, not a record of specific executions.</p>
         <p>Crypto trades around the clock and can move quickly when liquidity changes. Leverage adds another layer of risk. It would be tempting to explain every sharp move as a liquidation event, but that requires supporting data rather than hindsight. For 2027, any downside level should be framed as a conditional scenario, not a promised outcome.</p>
+        <RecapMarketChart market="Bitcoin" file="bitcoin" feed="Coinbase" />
       </section>
 
       <section><p className="section-kicker">05 / THE LOSS</p><h2>Brent: where conviction met execution</h2>
         <p>Brent was a significant research focus and a disappointing trading result. A view on oil can be shaped by supply decisions, inventories, geopolitical developments and the market&apos;s changing risk premium. Even a plausible fundamental argument can struggle against the path of price, the timing of entries and financing costs.</p>
         <p>An earlier 22 December instrument summary showed a trading loss of <strong>$2,467.20</strong> before swap. A further <strong>$1,701.39</strong> in swap brought that result to <strong>−$4,168.59</strong>; displayed commission was zero, though other costs may apply. Financing was an important part of the outcome, not an afterthought. The later 24 December report also shows Brent as a losing market.</p>
         <p>A loss does not prove a thesis was wrong, just as a profit does not prove a thesis was right. We need to examine the original decision, the exposure carried and the information available at the time rather than explaining every reversal after the fact.</p>
+        <RecapMarketChart market="Brent" file="brent" feed="FXCM" />
       </section>
 
       <section><p className="section-kicker">06 / ACCOUNT SNAPSHOT</p><h2>Where the reported contributions came from</h2>
