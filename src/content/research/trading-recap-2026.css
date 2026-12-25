@@ -44,6 +44,7 @@
 .recap-chart__bar { min-width: 2px; height: 100%; background: #31d9a1; }
 .recap-chart__bar--loss { background: #c96f68; }
 .recap-chart figcaption { padding: 16px 26px; border-top: 1px solid #d9e2de; color: #53625d; font-size: 12px; line-height: 1.6; }
+.recap-chart figcaption a { color: #087a5b; text-decoration: underline; text-underline-offset: 3px; }
 .recap-summary { margin: 32px 0; border: 1px solid #cbd5d1; background: #fff; color: #152621; }
 .recap-summary__header { display: grid; gap: 6px; padding: 23px 26px; border-bottom: 1px solid #d9e2de; }
 .recap-summary__header > span { color: #087a5b; font-size: 10px; font-weight: 700; }
@@ -56,8 +57,8 @@
 .recap-summary__gross dd { margin: 8px 0 4px; font-size: 25px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .recap-summary__positive { color: #087a5b; }
 .recap-summary__negative { color: #a23d37; }
-.recap-summary__gross dd span { display: block; margin-top: 4px; color: #53625d; font-size: 12px; font-weight: 400; }
-.recap-summary__adjustments dd span { color: #53625d; font-size: 12px; white-space: nowrap; }
+.recap-summary__gross dd > span { display: block; margin-top: 4px; color: #53625d; font-size: 12px; font-weight: 400; }
+.recap-summary__adjustments dd > span { color: #53625d; font-size: 12px; white-space: nowrap; }
 .recap-summary__adjustments { margin: 0; padding: 0 26px; border-top: 1px solid #d9e2de; }
 .recap-summary__adjustments > div { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 15px 0; }
 .recap-summary__adjustments > div + div { border-top: 1px solid #edf1ef; }
@@ -65,17 +66,14 @@
 .recap-summary__adjustments dd strong { font-size: 16px; line-height: 1.2; white-space: nowrap; }
 .recap-summary__total { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 25px 26px; background: #142923; color: #fff; }
 .recap-summary__total > div { display: grid; gap: 6px; }
-.recap-summary__total span { color: #9fe3c9; font-size: 11px; font-weight: 700; }
+.recap-summary__total > div > span { color: #9fe3c9; font-size: 11px; font-weight: 700; }
 .recap-summary__total strong { color: #fff; font-size: 31px; line-height: 1.15; white-space: nowrap; }
 .recap-summary__total small { color: #cce6da; font-size: 13px; }
 .research-article__body .recap-summary__total p { margin: 0; color: #cce6da; font-size: 11px; line-height: 1.6; text-align: right; }
 .recap-summary__number { display: inline-block; }
-.recap-reveal--summary.is-visible .recap-summary__number { animation: recap-number 750ms cubic-bezier(.2,.7,.2,1) both; }
-.recap-reveal--summary.is-visible .recap-summary__gross > div:nth-child(2) .recap-summary__number { animation-delay: 100ms; }
-.recap-reveal--summary.is-visible .recap-summary__adjustments > div:nth-child(1) .recap-summary__number { animation-delay: 200ms; }
-.recap-reveal--summary.is-visible .recap-summary__adjustments > div:nth-child(2) .recap-summary__number { animation-delay: 300ms; }
-.recap-reveal--summary.is-visible .recap-summary__total .recap-summary__number { animation-delay: 400ms; }
-@keyframes recap-number { from { opacity: .45; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.recap-count, .recap-count__visual { position: relative; display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.recap-count__sizer { visibility: hidden; }
+.recap-count__value { position: absolute; top: 0; right: 0; white-space: nowrap; }
 .recap-summary figcaption { padding: 16px 26px; color: #53625d; font-size: 12px; line-height: 1.6; }
 .recap-summary figcaption a { color: #087a5b; text-decoration: underline; text-underline-offset: 3px; }
 .recap-collaboration { padding: 25px 0; border-top: 1px solid #cbd5d1; border-bottom: 1px solid #cbd5d1; }
@@ -86,8 +84,7 @@
 @media (prefers-reduced-motion: reduce) {
   .recap-reveal--process.is-visible .recap-process > span,
   .recap-reveal--quote.is-visible blockquote::after,
-  .recap-reveal--chart.is-visible .recap-chart__bar,
-  .recap-reveal--summary.is-visible .recap-summary__number { animation: none; }
+  .recap-reveal--chart.is-visible .recap-chart__bar { animation: none; }
   .recap-body blockquote::after { transform: scaleX(1); }
 }
 @media (max-width: 600px) {

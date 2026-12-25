@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export function RecapReveal({ children, kind }: { children: ReactNode; kind: "process" | "chart" | "quote" | "summary" }) {
+export function RecapReveal({ children, kind }: { children: ReactNode; kind: "process" | "chart" | "quote" }) {
   const element = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 

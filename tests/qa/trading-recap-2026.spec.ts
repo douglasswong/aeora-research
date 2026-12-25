@@ -3,6 +3,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { expectNoHorizontalOverflow, openPage } from "./helpers";
 
 const path = "/research/aeora-2026-prop-desk-trading-recap";
+const finalFigures = ["+$133,656.14", "Approx. RM554,873", "−$70,968.87", "Approx. −RM294,627", "+$62,687.27", "Approx. RM260,246", "−$2,651.49", "Approx. −RM11,008", "$60,035.78", "Approx. RM249,239"];
 
 for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "mobile", width: 390, height: 844 }, { name: "small mobile", width: 320, height: 800 }]) {
   test(`recap renders correctly on ${viewport.name}`, async ({ page }) => {
@@ -21,6 +22,7 @@ for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "
     await expect(page.locator(".recap-note")).toContainText("unaudited");
     await expect(page.locator(".recap-summary figcaption")).toContainText("USD1 = RM4.1515");
     await expect(page.locator(".recap-summary__number")).toHaveCount(5);
+    await expect(page.locator(".recap-summary [data-animated-current]")).toHaveCount(10);
     await expect(page.locator(".recap-body")).toContainText("RM249,239");
     await expect(page.locator(".recap-body")).toContainText("not an account return");
     await expect(page.locator(".recap-collaboration")).toContainText("research collaboration");
@@ -52,7 +54,7 @@ test("recap has no serious or critical mobile accessibility violations", async (
   expect(results.violations.filter(v => v.impact === "serious" || v.impact === "critical")).toEqual([]);
 });
 
-test("process, chart and summary animations respect reduced motion", async ({ page }) => {
+test("process, chart and summary animate into their exact reported values", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openPage(page, path);
   const process = page.locator(".recap-reveal--process");
@@ -63,14 +65,52 @@ test("process, chart and summary animations respect reduced motion", async ({ pa
   await chart.scrollIntoViewIfNeeded();
   await expect(chart).toHaveClass(/is-visible/);
   await expect.poll(() => chart.locator(".recap-chart__bar").first().evaluate(el => getComputedStyle(el).animationName)).toBe("recap-bar");
-  const summary = page.locator(".recap-reveal--summary");
+  const summary = page.locator(".recap-summary");
   await summary.scrollIntoViewIfNeeded();
-  await expect(summary).toHaveClass(/is-visible/);
-  await expect.poll(() => summary.locator(".recap-summary__number").first().evaluate(el => getComputedStyle(el).animationName)).toBe("recap-number");
+  await expect(summary).toHaveAttribute("data-count-phase", "running");
+  const current = summary.locator("[data-animated-current]").first();
+  const initial = await current.innerText();
+  await expect.poll(() => current.innerText()).not.toBe(initial);
+  await expect(summary).toHaveAttribute("data-count-phase", "done");
+  await expect(summary.locator("[data-animated-current]")).toHaveText(finalFigures);
+  await expect(summary.locator(".recap-count > .sr-only")).toHaveText(finalFigures);
+  await expectNoHorizontalOverflow(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(() => process.locator(".recap-process > span").first().evaluate(el => getComputedStyle(el).animationName)).toBe("none");
   await expect.poll(() => chart.locator(".recap-chart__bar").first().evaluate(el => getComputedStyle(el).animationName)).toBe("none");
-  await expect.poll(() => summary.locator(".recap-summary__number").first().evaluate(el => getComputedStyle(el).animationName)).toBe("none");
+});
+
+test("reduced motion shows final values without counting", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openPage(page, path);
+  const summary = page.locator(".recap-summary");
+  await summary.scrollIntoViewIfNeeded();
+  await expect(summary).toHaveAttribute("data-count-phase", "done");
+  await expect(summary.locator("[data-animated-current]").first()).toHaveText("+$133,656.14");
+  await expect(summary.locator("[data-animated-current]").nth(8)).toHaveText("$60,035.78");
+});
+
+test("earlier MT5 images are linked and identified as earlier snapshots", async ({ page }) => {
+  await openPage(page, path);
+  for (const [name, image] of [["View earlier net profit image", "trading-recap-earlier-net-profit.png"], ["View earlier profit factor image", "trading-recap-earlier-profit-factor.png"]]) {
+    const link = page.getByRole("link", { name });
+    await expect(link).toHaveAttribute("href", `/research/${image}`);
+    await expect(link.locator(".." )).toContainText("earlier snapshot; figures may differ");
+    const response = await page.request.get(`/research/${image}`);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()["content-type"]).toContain("image/png");
+  }
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("final summary figures remain visible", async ({ page }) => {
+    const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+    expect(response?.ok()).toBeTruthy();
+    await expect(page.locator(".recap-summary [data-animated-current]").first()).toHaveText("+$133,656.14");
+    await expect(page.locator(".recap-summary [data-animated-current]").nth(8)).toHaveText("$60,035.78");
+  });
 });
 
 test("a loaded article view count has an accessible label", async ({ page }) => {

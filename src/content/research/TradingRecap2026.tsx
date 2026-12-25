@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RecapReveal } from "@/components/RecapReveal";
+import { TradingPnlSummary } from "@/components/TradingPnlSummary";
 import "./trading-recap-2026.css";
 
 export const tradingRecapPoints = [
@@ -49,16 +50,16 @@ const marketMarks: Record<string, { label: string; tone: string }> = {
   "Brent": { label: "B", tone: "brent" }
 };
 
-function BarChart({ title, subtitle, data, max, dollars, note }: {
+function BarChart({ title, subtitle, data, max, dollars, note, imageHref, imageLabel }: {
   title: string; subtitle: string; data: readonly { name: string; value: number }[];
-  max: number; dollars?: boolean; note: string;
+  max: number; dollars?: boolean; note: string; imageHref: string; imageLabel: string;
 }) {
   return <RecapReveal kind="chart"><figure className="recap-chart">
     <div className="recap-chart__head"><span>ONE ACCOUNT / 24 DECEMBER 2026</span><h3>{title}</h3><p>{subtitle}</p></div>
     <div className="recap-chart__rows">{data.map((item) => <div className="recap-chart__row" key={item.name}>
       <span className="recap-chart__label"><span className={`recap-market-mark recap-market-mark--${marketMarks[item.name].tone}`} aria-hidden="true">{marketMarks[item.name].label}</span><span>{item.name}</span></span><div className="recap-chart__track" aria-hidden="true"><div className={item.value < 0 ? "recap-chart__bar recap-chart__bar--loss" : "recap-chart__bar"} style={{ width: `${Math.abs(item.value) / max * 100}%` }} /></div>
       <strong>{dollars ? `${item.value < 0 ? "−" : "+"}$${Math.abs(item.value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : item.value.toFixed(2)}</strong>
-    </div>)}</div><figcaption>{note}</figcaption>
+    </div>)}</div><figcaption>{note} <a href={imageHref} target="_blank" rel="noopener noreferrer">{imageLabel}</a> <span>(earlier snapshot; figures may differ).</span></figcaption>
   </figure></RecapReveal>;
 }
 
@@ -105,31 +106,19 @@ export function TradingRecap2026() {
 
       <section><p className="section-kicker">06 / ACCOUNT SNAPSHOT</p><h2>Where the reported contributions came from</h2>
         <p>Nasdaq, gold and the S&amp;P 500 led the markets shown below, while Bitcoin and silver also made meaningful contributions. The bars show the size of each reported result, not the risk taken to achieve it.</p>
-        <BarChart title="Five leading market contributions" subtitle="USD / figures displayed in the 24 December report" data={contributions} max={21362.98} dollars note="Source: Internal MT5 summary report, 24 December 2026. Selected markets; other costs may apply." />
+        <BarChart title="Five leading market contributions" subtitle="USD / figures displayed in the 24 December report" data={contributions} max={21362.98} dollars note="Source: Internal MT5 summary report, 24 December 2026. Selected markets; other costs may apply." imageHref="/research/trading-recap-earlier-net-profit.png" imageLabel="View earlier net profit image" />
         <p>Our trading also included NVIDIA, currencies and high-grade copper. In NVIDIA, the focus was on valuation, defining where the idea would be challenged and taking profits as the market moved. Copper remained a smaller area of activity and a research priority for 2027. The March contract contributed positively, while the December contract recorded a small loss.</p>
       </section>
 
       <section><p className="section-kicker">07 / TRADE ECONOMICS</p><h2>Profit factor and profit are different measures</h2>
         <p>Profit factor is gross trading profits divided by the absolute value of gross trading losses, using a defined period and method. It is not win rate, return on capital, drawdown, a Sharpe ratio or a measure of how safely a strategy can be scaled.</p>
-        <BarChart title="Profit factor by market" subtitle="24 December report / a different perspective from absolute profit" data={factors} max={50.12} note="Source: Internal MT5 summary report, 24 December 2026." />
+        <BarChart title="Profit factor by market" subtitle="24 December report / a different perspective from absolute profit" data={factors} max={50.12} note="Source: Internal MT5 summary report, 24 December 2026." imageHref="/research/trading-recap-earlier-profit-factor.png" imageLabel="View earlier profit factor image" />
         <p>A market can generate a high profit factor on relatively little absolute profit; a larger contribution can come with a lower ratio. Neither observation proves that trading less caused a better outcome. The next step is to compare the figures with trade counts, costs and risk rather than treating the ratio as a verdict.</p>
       </section>
 
       <section><p className="section-kicker">08 / THE ACCOUNT</p><h2>Summary</h2>
         <p>The account&apos;s reported result brings the year&apos;s winning and losing trades together, then accounts for swap charges.</p>
-        <RecapReveal kind="summary"><figure className="recap-summary" aria-label="Reported trading profit and loss through 24 December 2026">
-          <header className="recap-summary__header"><span>ONE ACCOUNT / 24 DECEMBER 2026</span><strong>Trading P&amp;L</strong><small>USD, with illustrative MYR equivalents</small></header>
-          <dl className="recap-summary__gross">
-            <div><dt>Gross profits</dt><dd className="recap-summary__positive"><strong className="recap-summary__number">+$133,656.14</strong><span>Approx. RM554,873</span></dd></div>
-            <div><dt>Gross losses</dt><dd className="recap-summary__negative"><strong className="recap-summary__number">−$70,968.87</strong><span>Approx. −RM294,627</span></dd></div>
-          </dl>
-          <dl className="recap-summary__adjustments">
-            <div><dt>Trading P&amp;L before swap</dt><dd><strong className="recap-summary__number">+$62,687.27</strong><span>Approx. RM260,246</span></dd></div>
-            <div><dt>Swap charges</dt><dd><strong className="recap-summary__number">−$2,651.49</strong><span>Approx. −RM11,008</span></dd></div>
-          </dl>
-          <div className="recap-summary__total"><div><span>Trading P&amp;L after swap</span><strong className="recap-summary__number">$60,035.78</strong><small>Approx. RM249,239</small></div><p>Displayed commission: $0.00<br />Before any other applicable costs</p></div>
-          <figcaption>MYR amounts are illustrative, using <a href="https://data.bnm.gov.my/dashboards/exchange-rates" target="_blank" rel="noreferrer">Bank Negara Malaysia&apos;s 24 December 2026, 12:00 middle rate</a> of USD1 = RM4.1515. They are not actual conversions or the sum of individual trade-date MYR values.</figcaption>
-        </figure></RecapReveal>
+        <TradingPnlSummary />
         <p>This is historical trading P&amp;L, not an account return. It does not show the full effect of open positions or the account-level risks taken to achieve it.</p>
       </section>
 
