@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
+import { createHash } from "node:crypto";
 import { expectNoHorizontalOverflow, openPage } from "./helpers";
 
 const path = "/research/aeora-2026-prop-desk-trading-recap";
@@ -93,13 +94,18 @@ test("reduced motion shows final values without counting", async ({ page }) => {
 
 test("earlier MT5 images are linked and identified as earlier snapshots", async ({ page }) => {
   await openPage(page, path);
-  for (const [name, image] of [["View earlier net profit image", "trading-recap-earlier-net-profit.png"], ["View earlier profit factor image", "trading-recap-earlier-profit-factor.png"]]) {
+  for (const [name, image, hash] of [["View earlier net profit image", "trading-recap-net-profit-snapshot.png", "e57e12f3f9ea394fdb5a82e99b8cb597eab2011b3a342b758548b87d0b026ba9"], ["View earlier profit factor image", "trading-recap-profit-factor-snapshot.png", "60af6b07456c6ce633dfe2f2d59dd7a2f94553a7c6c6096075425b4ac0ba9424"]]) {
     const link = page.getByRole("link", { name });
     await expect(link).toHaveAttribute("href", `/research/${image}`);
     await expect(link.locator(".." )).toContainText("earlier snapshot; figures may differ");
     const response = await page.request.get(`/research/${image}`);
     expect(response.ok()).toBeTruthy();
     expect(response.headers()["content-type"]).toContain("image/png");
+    expect(createHash("sha256").update(await response.body()).digest("hex")).toBe(hash);
+    const [popup] = await Promise.all([page.waitForEvent("popup"), link.click()]);
+    await popup.waitForLoadState("load");
+    expect(popup.url()).toContain(image);
+    await popup.close();
   }
 });
 

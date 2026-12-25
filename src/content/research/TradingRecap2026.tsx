@@ -106,13 +106,13 @@ export function TradingRecap2026() {
 
       <section><p className="section-kicker">06 / ACCOUNT SNAPSHOT</p><h2>Where the reported contributions came from</h2>
         <p>Nasdaq, gold and the S&amp;P 500 led the markets shown below, while Bitcoin and silver also made meaningful contributions. The bars show the size of each reported result, not the risk taken to achieve it.</p>
-        <BarChart title="Five leading market contributions" subtitle="USD / figures displayed in the 24 December report" data={contributions} max={21362.98} dollars note="Source: Internal MT5 summary report, 24 December 2026. Selected markets; other costs may apply." imageHref="/research/trading-recap-earlier-net-profit.png" imageLabel="View earlier net profit image" />
+        <BarChart title="Five leading market contributions" subtitle="USD / figures displayed in the 24 December report" data={contributions} max={21362.98} dollars note="Source: Internal MT5 summary report, 24 December 2026. Selected markets; other costs may apply." imageHref="/research/trading-recap-net-profit-snapshot.png" imageLabel="View earlier net profit image" />
         <p>Our trading also included NVIDIA, currencies and high-grade copper. In NVIDIA, the focus was on valuation, defining where the idea would be challenged and taking profits as the market moved. Copper remained a smaller area of activity and a research priority for 2027. The March contract contributed positively, while the December contract recorded a small loss.</p>
       </section>
 
       <section><p className="section-kicker">07 / TRADE ECONOMICS</p><h2>Profit factor and profit are different measures</h2>
         <p>Profit factor is gross trading profits divided by the absolute value of gross trading losses, using a defined period and method. It is not win rate, return on capital, drawdown, a Sharpe ratio or a measure of how safely a strategy can be scaled.</p>
-        <BarChart title="Profit factor by market" subtitle="24 December report / a different perspective from absolute profit" data={factors} max={50.12} note="Source: Internal MT5 summary report, 24 December 2026." imageHref="/research/trading-recap-earlier-profit-factor.png" imageLabel="View earlier profit factor image" />
+        <BarChart title="Profit factor by market" subtitle="24 December report / a different perspective from absolute profit" data={factors} max={50.12} note="Source: Internal MT5 summary report, 24 December 2026." imageHref="/research/trading-recap-profit-factor-snapshot.png" imageLabel="View earlier profit factor image" />
         <p>A market can generate a high profit factor on relatively little absolute profit; a larger contribution can come with a lower ratio. Neither observation proves that trading less caused a better outcome. The next step is to compare the figures with trade counts, costs and risk rather than treating the ratio as a verdict.</p>
       </section>
 
