@@ -19,7 +19,8 @@ for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "
     await expect(page.locator(".recap-market-mark")).toHaveCount(17);
     await expect(page.locator(".recap-note")).toContainText("through 24 December");
     await expect(page.locator(".recap-note")).toContainText("unaudited");
-    await expect(page.locator(".recap-fx-note")).toContainText("USD1 = RM4.1515");
+    await expect(page.locator(".recap-summary figcaption")).toContainText("USD1 = RM4.1515");
+    await expect(page.locator(".recap-summary__number")).toHaveCount(5);
     await expect(page.locator(".recap-body")).toContainText("RM249,239");
     await expect(page.locator(".recap-body")).toContainText("not an account return");
     await expect(page.locator(".recap-collaboration")).toContainText("research collaboration");
@@ -51,7 +52,7 @@ test("recap has no serious or critical mobile accessibility violations", async (
   expect(results.violations.filter(v => v.impact === "serious" || v.impact === "critical")).toEqual([]);
 });
 
-test("process and chart animations respect reduced motion", async ({ page }) => {
+test("process, chart and summary animations respect reduced motion", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openPage(page, path);
   const process = page.locator(".recap-reveal--process");
@@ -62,7 +63,23 @@ test("process and chart animations respect reduced motion", async ({ page }) => 
   await chart.scrollIntoViewIfNeeded();
   await expect(chart).toHaveClass(/is-visible/);
   await expect.poll(() => chart.locator(".recap-chart__bar").first().evaluate(el => getComputedStyle(el).animationName)).toBe("recap-bar");
+  const summary = page.locator(".recap-reveal--summary");
+  await summary.scrollIntoViewIfNeeded();
+  await expect(summary).toHaveClass(/is-visible/);
+  await expect.poll(() => summary.locator(".recap-summary__number").first().evaluate(el => getComputedStyle(el).animationName)).toBe("recap-number");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(() => process.locator(".recap-process > span").first().evaluate(el => getComputedStyle(el).animationName)).toBe("none");
   await expect.poll(() => chart.locator(".recap-chart__bar").first().evaluate(el => getComputedStyle(el).animationName)).toBe("none");
+  await expect.poll(() => summary.locator(".recap-summary__number").first().evaluate(el => getComputedStyle(el).animationName)).toBe("none");
+});
+
+test("a loaded article view count has an accessible label", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/api/research/views**", async (route) => {
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ enabled: true, counts: { "aeora-2026-prop-desk-trading-recap": 12 } }) });
+  });
+  await openPage(page, path);
+  await expect(page.getByRole("group", { name: "12 qualified article views" })).toBeVisible();
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(results.violations.filter(v => v.impact === "serious" || v.impact === "critical")).toEqual([]);
 });

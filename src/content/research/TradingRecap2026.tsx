@@ -116,9 +116,20 @@ export function TradingRecap2026() {
       </section>
 
       <section><p className="section-kicker">08 / THE ACCOUNT</p><h2>Summary</h2>
-        <p>The 24 December report shows <strong>$133,656.14</strong> in gross trading profits (approximately <strong>RM554,873</strong>) and <strong>$70,968.87</strong> in gross trading losses (approximately <strong>RM294,627</strong>). Together, these produced <strong>$62,687.27</strong> in trading profit before swap (approximately <strong>RM260,246</strong>).</p>
-        <p>After <strong>$2,651.49</strong> in swap charges (approximately <strong>RM11,008</strong>) and zero displayed commission, the result was approximately <strong>$60,035.78</strong> (approximately <strong>RM249,239</strong>), before any other applicable costs. The platform rounds this to <strong>$60.04k</strong>.</p>
-        <p className="recap-fx-note">MYR amounts are illustrative conversions using <a href="https://data.bnm.gov.my/dashboards/exchange-rates" target="_blank" rel="noreferrer">Bank Negara Malaysia&apos;s 24 December 2026, 12:00 middle rate</a> of USD1 = RM4.1515. They do not represent actual conversions or the sum of individual trade-date MYR values.</p>
+        <p>The account&apos;s reported result brings the year&apos;s winning and losing trades together, then accounts for swap charges.</p>
+        <RecapReveal kind="summary"><figure className="recap-summary" aria-label="Reported trading profit and loss through 24 December 2026">
+          <header className="recap-summary__header"><span>ONE ACCOUNT / 24 DECEMBER 2026</span><strong>Trading P&amp;L</strong><small>USD, with illustrative MYR equivalents</small></header>
+          <dl className="recap-summary__gross">
+            <div><dt>Gross profits</dt><dd className="recap-summary__positive"><strong className="recap-summary__number">+$133,656.14</strong><span>Approx. RM554,873</span></dd></div>
+            <div><dt>Gross losses</dt><dd className="recap-summary__negative"><strong className="recap-summary__number">−$70,968.87</strong><span>Approx. −RM294,627</span></dd></div>
+          </dl>
+          <dl className="recap-summary__adjustments">
+            <div><dt>Trading P&amp;L before swap</dt><dd><strong className="recap-summary__number">+$62,687.27</strong><span>Approx. RM260,246</span></dd></div>
+            <div><dt>Swap charges</dt><dd><strong className="recap-summary__number">−$2,651.49</strong><span>Approx. −RM11,008</span></dd></div>
+          </dl>
+          <div className="recap-summary__total"><div><span>Trading P&amp;L after swap</span><strong className="recap-summary__number">$60,035.78</strong><small>Approx. RM249,239</small></div><p>Displayed commission: $0.00<br />Before any other applicable costs</p></div>
+          <figcaption>MYR amounts are illustrative, using <a href="https://data.bnm.gov.my/dashboards/exchange-rates" target="_blank" rel="noreferrer">Bank Negara Malaysia&apos;s 24 December 2026, 12:00 middle rate</a> of USD1 = RM4.1515. They are not actual conversions or the sum of individual trade-date MYR values.</figcaption>
+        </figure></RecapReveal>
         <p>This is historical trading P&amp;L, not an account return. It does not show the full effect of open positions or the account-level risks taken to achieve it.</p>
       </section>
 

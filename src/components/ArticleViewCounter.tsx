@@ -87,6 +87,7 @@ function ArticleViewCount({ count, className }: ArticleViewCountProps) {
 
   return (
     <span
+      role="group"
       aria-label={`${exactCount} qualified article views`}
       className={["article-view-count", className].filter(Boolean).join(" ")}
       title="Qualified article views"
