@@ -7,7 +7,7 @@ import "./trading-recap-2026.css";
 export const tradingRecapPoints = [
   "Nasdaq was the account's leading contributor, followed by gold, despite gold being our initial focus.",
   "Brent was a losing market for the account, with financing costs adding materially to the loss.",
-  "The 24 December report shows about $60,036 after swap and displayed commission, before any other applicable costs.",
+  "The 25 December closing snapshot shows approximately $60.4k after swap and displayed commission, before any other applicable costs.",
   "Profit factor and absolute profit answer different questions; neither alone measures risk or predicts future outcomes."
 ] as const;
 
@@ -35,6 +35,12 @@ const factors = [
   { name: "Brent", value: 0.79 }, { name: "USD/JPY", value: 0.64 }
 ] as const;
 
+const activity = [
+  { name: "Gold", value: 3520 }, { name: "NAS100", value: 228 },
+  { name: "Brent", value: 173 }, { name: "S&P 500", value: 152 },
+  { name: "Bitcoin", value: 95 }, { name: "Silver", value: 94 }
+] as const;
+
 const marketMarks: Record<string, { label: string; tone: string }> = {
   "NAS100": { label: "100", tone: "nasdaq" },
   "S&P 500": { label: "500", tone: "sp500" },
@@ -50,16 +56,29 @@ const marketMarks: Record<string, { label: string; tone: string }> = {
   "Brent": { label: "B", tone: "brent" }
 };
 
-function BarChart({ title, subtitle, data, max, dollars, note, imageHref, imageLabel }: {
+function BarChart({ title, subtitle, data, max, dollars, note, imageHref, imageLabel, snapshot = false }: {
   title: string; subtitle: string; data: readonly { name: string; value: number }[];
-  max: number; dollars?: boolean; note: string; imageHref: string; imageLabel: string;
+  max: number; dollars?: boolean; note: string; imageHref: string; imageLabel: string; snapshot?: boolean;
 }) {
   return <RecapReveal kind="chart"><figure className="recap-chart">
-    <div className="recap-chart__head"><span>ONE ACCOUNT / 24 DECEMBER 2026</span><h3>{title}</h3><p>{subtitle}</p></div>
+    <div className="recap-chart__head"><span>{snapshot ? "ONE ACCOUNT / MT5 ACTIVITY" : "ONE ACCOUNT / 24 DECEMBER 2026"}</span><h3>{title}</h3><p>{subtitle}</p></div>
     <div className="recap-chart__rows">{data.map((item) => <div className="recap-chart__row" key={item.name}>
       <span className="recap-chart__label"><span className={`recap-market-mark recap-market-mark--${marketMarks[item.name].tone}`} aria-hidden="true">{marketMarks[item.name].label}</span><span>{item.name}</span></span><div className="recap-chart__track" aria-hidden="true"><div className={item.value < 0 ? "recap-chart__bar recap-chart__bar--loss" : "recap-chart__bar"} style={{ width: `${Math.abs(item.value) / max * 100}%` }} /></div>
-      <strong>{dollars ? `${item.value < 0 ? "−" : "+"}$${Math.abs(item.value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : item.value.toFixed(2)}</strong>
-    </div>)}</div><figcaption>{note} <a href={imageHref} target="_blank" rel="noopener noreferrer">{imageLabel}</a> <span>(earlier snapshot; figures may differ).</span></figcaption>
+      <strong>{dollars ? `${item.value < 0 ? "−" : "+"}$${Math.abs(item.value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : snapshot ? item.value.toLocaleString("en-US") : item.value.toFixed(2)}</strong>
+    </div>)}</div><figcaption>{note} <a href={imageHref} target="_blank" rel="noopener noreferrer">{imageLabel}</a>{!snapshot && <span> (earlier snapshot; figures may differ).</span>}</figcaption>
+  </figure></RecapReveal>;
+}
+
+function RiskSnapshot() {
+  return <RecapReveal kind="chart"><figure className="recap-chart recap-risk">
+    <div className="recap-chart__head"><span>ONE ACCOUNT / MT5 RISK VIEW</span><h3>Risk at a glance</h3><p>Selected figures displayed in the MT5 risk view</p></div>
+    <div className="recap-risk__meters">
+      <div><div className="recap-risk__label"><span>Drawdown displayed</span><strong>57.84%</strong></div><div className="recap-chart__track" aria-hidden="true"><div className="recap-chart__bar recap-chart__bar--loss" style={{ width: "57.84%" }} /></div></div>
+      <div><div className="recap-risk__label"><span>Deposit load displayed</span><strong>17.96%</strong></div><div className="recap-chart__track" aria-hidden="true"><div className="recap-chart__bar" style={{ width: "17.96%" }} /></div></div>
+      <small>Each bar is shown on a 0–100% scale. These are different platform metrics.</small>
+    </div>
+    <dl className="recap-risk__streaks"><div><dt>Max consecutive profit</dt><dd>+$17,149.47</dd></div><div><dt>Max consecutive loss</dt><dd>−$12,110.27</dd></div></dl>
+    <figcaption>Source: <a href="/research/trading-recap-risk-snapshot.png" target="_blank" rel="noopener noreferrer">View MT5 risk snapshot</a>.</figcaption>
   </figure></RecapReveal>;
 }
 
@@ -72,7 +91,7 @@ export function TradingRecap2026() {
       <p className="recap-intro">The most useful part of a trading record is not the largest number in it. It is understanding how a view became a position, how that position was managed and whether the outcome justified the risk and costs taken along the way.</p>
       <p>Our 2026 review centres on one Aeora-associated outright trading account. Gold was the market we expected to lead. Nasdaq ended up contributing more. Brent, meanwhile, was one of our strongest research convictions but a losing market for the account.</p>
       <p>That contrast captures the year better than any single figure. A good idea still has to survive its entry, position size, financing costs and the path the market takes along the way.</p>
-      <div className="recap-note"><strong>About this review.</strong> This review covers one Aeora outright trading account involving company funds and capital from investors and funders. It reflects 2026 trading activity through 24 December. Results are unaudited and specific to this account; past performance does not guarantee future results.</div>
+      <div className="recap-note"><strong>About this review.</strong> This review covers one Aeora outright trading account involving company funds and capital from investors and funders. It reflects 2026 trading activity through 25 December. Results are unaudited and specific to this account; past performance does not guarantee future results.</div>
 
       <section><p className="section-kicker">01 / THE PROCESS</p><h2>From a market view to a position</h2>
         <p>Our work begins with research: what is changing, what the market expects and where the balance of risk may be asymmetric. But the thesis is only the starting point. Timing, position size, financing and the ability to adjust exposure determine how an idea is experienced in an account.</p>
@@ -114,15 +133,23 @@ export function TradingRecap2026() {
         <p>Profit factor is gross trading profits divided by the absolute value of gross trading losses, using a defined period and method. It is not win rate, return on capital, drawdown, a Sharpe ratio or a measure of how safely a strategy can be scaled.</p>
         <BarChart title="Profit factor by market" subtitle="24 December report / a different perspective from absolute profit" data={factors} max={50.12} note="Source: Internal MT5 summary report, 24 December 2026." imageHref="/research/trading-recap-profit-factor-snapshot.png" imageLabel="View earlier profit factor image" />
         <p>A market can generate a high profit factor on relatively little absolute profit; a larger contribution can come with a lower ratio. Neither observation proves that trading less caused a better outcome. The next step is to compare the figures with trade counts, costs and risk rather than treating the ratio as a verdict.</p>
+        <p>A separate MT5 activity snapshot shows gold as the most frequently recorded instrument, followed by Nasdaq and Brent among the markets below. Activity counts describe frequency, not the size of exposure or a market&apos;s share of profit.</p>
+        <BarChart title="Activity by market" subtitle="Selected instrument counts displayed by MT5" data={activity} max={3520} note="Source: Internal MT5 activity snapshot. Counts are platform activity figures, not a measure of exposure." imageHref="/research/trading-recap-activity-snapshot.png" imageLabel="View MT5 activity image" snapshot />
       </section>
 
-      <section><p className="section-kicker">08 / THE ACCOUNT</p><h2>Summary</h2>
+      <section><p className="section-kicker">08 / RISK</p><h2>The risk behind the result</h2>
+        <p>The account&apos;s risk view adds another perspective to the trading record. The snapshot below shows the platform&apos;s displayed drawdown and deposit load alongside its largest consecutive profit and loss figures.</p>
+        <RiskSnapshot />
+        <p>These measures describe different aspects of the account. Together they are a reminder to consider position size and potential losses alongside realised profit.</p>
+      </section>
+
+      <section><p className="section-kicker">09 / THE ACCOUNT</p><h2>Summary</h2>
         <p>The account&apos;s reported result brings the year&apos;s winning and losing trades together, then accounts for swap charges.</p>
         <TradingPnlSummary />
         <p>This is historical trading P&amp;L, not an account return. It does not show the full effect of open positions or the account-level risks taken to achieve it.</p>
       </section>
 
-      <section><p className="section-kicker">09 / WHAT COMES NEXT</p><h2>What we will carry into 2027</h2>
+      <section><p className="section-kicker">10 / WHAT COMES NEXT</p><h2>What we will carry into 2027</h2>
         <p>Research produces a thesis. Position sizing determines the exposure. Execution translates the thesis into an outcome. Review tests whether the original process was sound and whether it can be improved. The Brent loss makes that review as important as the winning trades.</p>
         <p>Our research priorities include US equity indices, precious metals, copper, Bitcoin, energy and selective FX opportunities. We will focus on measuring correlated exposure, financing and the decisions around entry and exit. These are areas to monitor, not a promise of returns.</p>
         <p>For further analysis and discussion of market structure and trading processes, explore <Link href="/research">Aeora Research</Link>.</p>

@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { expectNoHorizontalOverflow, openPage } from "./helpers";
 
 const path = "/research/aeora-2026-prop-desk-trading-recap";
-const finalFigures = ["+$133,656.14", "Approx. RM554,873", "−$70,968.87", "Approx. −RM294,627", "+$62,687.27", "Approx. RM260,246", "−$2,651.49", "Approx. −RM11,008", "$60,035.78", "Approx. RM249,239"];
+const finalFigures = ["+$134.04k", "Approx. RM556,467", "−$70.97k", "Approx. −RM294,632", "+$63.07k", "Approx. RM261,835", "−$2,666.71", "Approx. −RM11,071", "$60.4k", "Approx. RM250,751"];
 
 for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "mobile", width: 390, height: 844 }, { name: "small mobile", width: 320, height: 800 }]) {
   test(`recap renders correctly on ${viewport.name}`, async ({ page }) => {
@@ -17,14 +17,19 @@ for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /2026-trading-recap-cover\.png/);
     await expect(page.locator('meta[property="article:modified_time"]')).toHaveAttribute("content", /2026-12-25/);
     await expect(page.locator(".research-article__header h1")).toHaveText("2026 Outright Trading Recap");
-    await expect(page.locator(".recap-chart__row")).toHaveCount(17);
-    await expect(page.locator(".recap-market-mark")).toHaveCount(17);
-    await expect(page.locator(".recap-note")).toContainText("through 24 December");
+    await expect(page.locator(".recap-chart__row")).toHaveCount(23);
+    await expect(page.locator(".recap-market-mark")).toHaveCount(23);
+    await expect(page.locator(".recap-risk")).toContainText("57.84%");
+    await expect(page.locator(".recap-risk")).toContainText("17.96%");
+    await expect(page.locator(".recap-risk")).toContainText("−$12,110.27");
+    await expect(page.locator(".recap-risk figcaption")).not.toContainText("not shown");
+    await expect(page.locator(".research-article__meta")).toContainText("Aeora Trading Team");
+    await expect(page.locator(".recap-note")).toContainText("through 25 December");
     await expect(page.locator(".recap-note")).toContainText("unaudited");
     await expect(page.locator(".recap-summary figcaption")).toContainText("USD1 = RM4.1515");
     await expect(page.locator(".recap-summary__number")).toHaveCount(5);
     await expect(page.locator(".recap-summary [data-animated-current]")).toHaveCount(10);
-    await expect(page.locator(".recap-body")).toContainText("RM249,239");
+    await expect(page.locator(".recap-body")).toContainText("RM250,751");
     await expect(page.locator(".recap-body")).toContainText("not an account return");
     await expect(page.locator(".recap-collaboration")).toContainText("research collaboration");
     await expect(page.locator(".recap-collaboration a")).toHaveAttribute("href", "/#connect");
@@ -46,6 +51,20 @@ test("research hub features the recap and its cover", async ({ page }) => {
   await expectNoHorizontalOverflow(page);
   const sitemap = await page.request.get("/sitemap.xml");
   expect(await sitemap.text()).toContain(path);
+});
+
+test("new snapshots are linked and distinguished from the 24 December figures", async ({ page }) => {
+  await openPage(page, path);
+  for (const [name, image] of [["View MT5 activity image", "trading-recap-activity-snapshot.png"], ["View MT5 risk snapshot", "trading-recap-risk-snapshot.png"], ["MT5 profit snapshot at 25 December 2026 close", "trading-recap-profit-summary-snapshot.png"]]) {
+    const link = page.getByRole("link", { name });
+    await expect(link).toHaveAttribute("href", `/research/${image}`);
+    const response = await page.request.get(`/research/${image}`);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()["content-type"]).toContain("image/png");
+    expect((await response.body()).length).toBeGreaterThan(1000);
+  }
+  await expect(page.locator(".recap-summary figcaption")).toContainText("rounded as displayed");
+  await expect(page.getByRole("heading", { name: "Activity by market" }).locator("../..")).toContainText("3,520");
 });
 
 test("recap has no serious or critical mobile accessibility violations", async ({ page }) => {
@@ -88,8 +107,8 @@ test("reduced motion shows final values without counting", async ({ page }) => {
   const summary = page.locator(".recap-summary");
   await summary.scrollIntoViewIfNeeded();
   await expect(summary).toHaveAttribute("data-count-phase", "done");
-  await expect(summary.locator("[data-animated-current]").first()).toHaveText("+$133,656.14");
-  await expect(summary.locator("[data-animated-current]").nth(8)).toHaveText("$60,035.78");
+  await expect(summary.locator("[data-animated-current]").first()).toHaveText("+$134.04k");
+  await expect(summary.locator("[data-animated-current]").nth(8)).toHaveText("$60.4k");
 });
 
 test("earlier MT5 images are linked and identified as earlier snapshots", async ({ page }) => {
@@ -114,8 +133,8 @@ test.describe("without JavaScript", () => {
   test("final summary figures remain visible", async ({ page }) => {
     const response = await page.goto(path, { waitUntil: "domcontentloaded" });
     expect(response?.ok()).toBeTruthy();
-    await expect(page.locator(".recap-summary [data-animated-current]").first()).toHaveText("+$133,656.14");
-    await expect(page.locator(".recap-summary [data-animated-current]").nth(8)).toHaveText("$60,035.78");
+    await expect(page.locator(".recap-summary [data-animated-current]").first()).toHaveText("+$134.04k");
+    await expect(page.locator(".recap-summary [data-animated-current]").nth(8)).toHaveText("$60.4k");
   });
 });
 
